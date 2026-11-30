@@ -57,9 +57,9 @@ if (unnamed("gn") !== unnamed("goodnight")) {
   errors.push("skills/goodnight: must match skills/gn apart from the name");
 }
 
-// Agents working here search `.agents/skills` and `.claude/skills`, which hold
-// one link per skill. Without symlink support, Git checks a link out as a file
-// holding its target.
+// Agents working here search `.agents/skills` and `.claude/skills`, which link
+// to `skills/`. Without symlink support, Git checks a link out as a file holding
+// its target.
 const target = (path: string): string => {
   try {
     const link = lstatSync(path).isSymbolicLink();
@@ -70,13 +70,8 @@ const target = (path: string): string => {
   }
 };
 for (const folder of [".agents/skills", ".claude/skills"]) {
-  const path = join(root, "..", folder);
-  const entries = existsSync(path) ? readdirSync(path) : [];
-  for (const name of new Set([...skills, ...entries])) {
-    const wanted = `../../skills/${name}`;
-    if (!skills.includes(name) || target(join(path, name)) !== wanted) {
-      errors.push(`${folder}/${name}: expected a link to a skill, ${wanted}`);
-    }
+  if (target(join(root, "..", folder)) !== "../skills") {
+    errors.push(`${folder}: expected a link to ../skills`);
   }
 }
 
