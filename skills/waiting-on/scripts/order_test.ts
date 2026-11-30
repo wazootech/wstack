@@ -11,7 +11,7 @@ function ball(key: string, since: string, ...moves: Move[]): Ball {
     secondary: moves.slice(1),
     title: key,
     url: "",
-    repo: "wazootech/workspace",
+    repo: "octo-org/widgets",
     number: 1,
     who: "someone",
     since,

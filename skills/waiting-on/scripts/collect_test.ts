@@ -4,18 +4,18 @@ import { classify } from "./classify.ts";
 import { isNoise } from "./signals.ts";
 import type { Item } from "./types.ts";
 
-const VIEWER = "EthanThatOneKid";
+const VIEWER = "OctoViewer";
 
 function item(patch: Partial<Item> = {}): Item {
   return {
     __typename: "Issue",
     number: 1,
     title: "Something needs you",
-    url: "https://github.com/wazootech/workspace/issues/1",
+    url: "https://github.com/octo-org/widgets/issues/1",
     createdAt: "2026-11-20T00:00:00Z",
     updatedAt: "2026-11-21T00:00:00Z",
     closed: false,
-    repository: { nameWithOwner: "wazootech/workspace", isArchived: false },
+    repository: { nameWithOwner: "octo-org/widgets", isArchived: false },
     author: { login: "someone", __typename: "User" },
     assignees: { nodes: [] },
     comments: { nodes: [] },
@@ -214,7 +214,7 @@ test("closed, merged, and archived items are skipped", () => {
   strictEqual(
     classify(
       item({
-        repository: { nameWithOwner: "wazootech/old", isArchived: true },
+        repository: { nameWithOwner: "octo-org/old", isArchived: true },
       }),
       VIEWER,
     ),

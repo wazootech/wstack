@@ -2,7 +2,8 @@
  * One compact search page: enough metadata to classify an item without paying
  * for every comment in the org. `--detail` loads the whole thread separately.
  *
- * `first: 100` is GitHub's page maximum. The `last:` and `first:` caps bound
+ * Pages hold 50 items: pages of 100 can run past GitHub's time limit on wide
+ * searches and fail with HTTP 502. The `last:` and `first:` caps bound
  * each candidate; the last 10 thumbs-up are enough to spot an acknowledgement
  * without pulling every reactor. A thread's reactions are read from its last
  * comment only, which pays for reading the 20 newest threads.
@@ -12,7 +13,8 @@ const THUMBS =
 
 export const SEARCH_QUERY = `
 query Balls($search: String!, $after: String) {
-  search(query: $search, type: ISSUE, first: 100, after: $after) {
+  search(query: $search, type: ISSUE, first: 50, after: $after) {
+    issueCount
     nodes {
       __typename
       ... on Issue {

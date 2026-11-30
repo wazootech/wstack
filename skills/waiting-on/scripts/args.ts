@@ -3,7 +3,8 @@
 export interface Args {
   /** Whose court to look in; undefined means the authenticated user. */
   user?: string;
-  scope: string;
+  /** An owner or `owner/repo`; undefined searches everything visible. */
+  scope?: string;
 }
 
 // GitHub logins: alphanumerics and hyphens, 39 characters at most.
@@ -23,5 +24,5 @@ export function parseArgs(argv: string[]): Args {
   const unknown = rest.find((a) => a.startsWith("--"));
   if (unknown !== undefined) throw new Error(`unknown option ${unknown}`);
   if (rest.length > 1) throw new Error("expected at most one owner/repo scope");
-  return { user, scope: rest[0] ?? "wazootech" };
+  return { user, scope: rest[0] };
 }

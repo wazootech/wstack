@@ -6,8 +6,8 @@ replies, reviews, fixes and merges. It only reads; it never writes to GitHub.
 Ask your agent "what balls are in my court?" or name a teammate, or invoke the
 skill by name.
 
-It searches the `wazootech` organization unless you name another owner or
-`owner/repo`.
+It searches everything your GitHub account can see that involves the person.
+Name an owner or `owner/repo` to narrow it, which is also faster.
 
 ## What you need
 

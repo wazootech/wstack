@@ -2,18 +2,18 @@ import { deepStrictEqual, throws } from "node:assert/strict";
 import { test } from "node:test";
 import { parseArgs } from "./args.ts";
 
-test("no arguments means my own court across the org", () => {
-  deepStrictEqual(parseArgs([]), { user: undefined, scope: "wazootech" });
+test("no arguments means my own court with no scope", () => {
+  deepStrictEqual(parseArgs([]), { user: undefined, scope: undefined });
 });
 
 test("--user picks another court, in either argument order", () => {
-  const expected = { user: "octocat", scope: "wazootech/workspace" };
+  const expected = { user: "octocat", scope: "octo-org/widgets" };
   deepStrictEqual(
-    parseArgs(["--user", "@octocat", "wazootech/workspace"]),
+    parseArgs(["--user", "@octocat", "octo-org/widgets"]),
     expected,
   );
   deepStrictEqual(
-    parseArgs(["wazootech/workspace", "--user", "octocat"]),
+    parseArgs(["octo-org/widgets", "--user", "octocat"]),
     expected,
   );
 });
@@ -22,5 +22,5 @@ test("bad arguments fail instead of widening the search", () => {
   throws(() => parseArgs(["--user"]));
   throws(() => parseArgs(["--user", "two words"]));
   throws(() => parseArgs(["--usr", "octocat"]));
-  throws(() => parseArgs(["octocat", "wazootech"]));
+  throws(() => parseArgs(["octocat", "octo-org"]));
 });

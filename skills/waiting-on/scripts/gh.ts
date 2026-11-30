@@ -2,6 +2,7 @@
  * mangles inline `-f query=...`, but `-F query=@-` works everywhere. */
 import { spawn } from "node:child_process";
 import { SEARCH_QUERY } from "./query.ts";
+import { retrying } from "./retry.ts";
 import type { Item, SearchPage } from "./types.ts";
 
 function run(args: string[], input?: string): Promise<string> {
@@ -63,11 +64,13 @@ export interface SearchResult {
 
 export async function searchAll(
   search: string,
-  maxPages = 10,
+  maxPages = 20,
+  request: (args: string[], input: string) => Promise<string> = run,
 ): Promise<SearchResult> {
   const items: Item[] = [];
   let after: string | null = null;
   let pages = 0;
+  let returned = 0;
   while (pages < maxPages) {
     const args = ["api", "graphql", "-f", `search=${search}`];
     if (after === null) {
@@ -76,7 +79,7 @@ export async function searchAll(
       args.push("-f", `after=${after}`);
     }
     args.push("-F", "query=@-");
-    const text = await run(args, SEARCH_QUERY);
+    const text = await retrying(() => request(args, SEARCH_QUERY));
     const result = JSON.parse(text) as {
       data?: { search: SearchPage };
       errors?: { message: string }[];
@@ -96,8 +99,10 @@ export async function searchAll(
       if (node !== null) items.push(node);
     }
     pages++;
+    returned += page.nodes.length;
+    // Past 1000 results GitHub reports no next page, so compare with the count.
     if (!page.pageInfo.hasNextPage) {
-      return { items, pages, truncated: false };
+      return { items, pages, truncated: page.issueCount > returned };
     }
     after = page.pageInfo.endCursor;
     if (after === null) break;

@@ -1,6 +1,6 @@
 ---
 name: waiting-on
-description: Shows what is waiting on a person across open wazootech issues and pull requests — unanswered replies, requested reviews, fixes, merges, and assignments — for the authenticated GitHub user or any teammate. Use whenever asked "what balls are in my court?", "what balls are in <name>'s court?", "what's waiting on <name>?", "what am I blocking?", "what is <name> blocking?", or for a daily waiting-on-me rundown.
+description: Shows what is waiting on a person across open GitHub issues and pull requests, in any organization or repository — unanswered replies, requested reviews, fixes, merges, and assignments — for the authenticated GitHub user or anyone else. Use whenever asked "what balls are in my court?", "what balls are in <name>'s court?", "what's waiting on <name>?", "what am I blocking?", "what is <name> blocking?", or for a daily waiting-on-me rundown.
 ---
 
 # What is waiting on someone?
@@ -22,15 +22,17 @@ commands work from any folder and Bun does not load that folder's `.env` or
 ## Whose court
 
 "My court" is the authenticated `gh` user: pass no `--user`. For anyone else,
-resolve the person to a GitHub login first. Never guess a login from a name.
+resolve the person to a GitHub login first. Never guess a login from a name. A
+login the asker typed can be passed as-is. For a name, look among the members of
+the organization in question:
 
 ```sh
-gh api orgs/wazootech/members --jq '.[].login'
+gh api orgs/<org>/members --jq '.[].login'
 gh api users/<login> --jq .name
 ```
 
-If no member matches, or more than one does, ask which login is meant. A login
-the asker typed can be passed as-is, member or not.
+If there is no organization to look in, or no member or more than one matches,
+ask which login is meant.
 
 ## Collect
 
@@ -38,17 +40,21 @@ the asker typed can be passed as-is, member or not.
 bun --cwd="<skill-dir>" scripts/collect.ts
 ```
 
-Run it; there is no need to read the scripts. It authenticates with `gh`,
-searches `org:wazootech` by default, and prints JSON to stdout. Pass
-`--user <login>` to look from someone else's court, and `owner` or `owner/repo`
-to replace the scope:
+Run it; there is no need to read the scripts. It authenticates with `gh` and
+prints JSON to stdout. With no scope it searches every open issue and pull
+request involving the person that the `gh` account can see. Pass `owner` (an
+organization or a personal account) or `owner/repo` to narrow it, and
+`--user <login>` to look from someone else's court. If the project you are
+working in names a scope to use, pass it.
 
 ```sh
-bun --cwd="<skill-dir>" scripts/collect.ts wazootech/workspace
-bun --cwd="<skill-dir>" scripts/collect.ts --user octocat
+bun --cwd="<skill-dir>" scripts/collect.ts <owner>
+bun --cwd="<skill-dir>" scripts/collect.ts <owner>/<repo>
+bun --cwd="<skill-dir>" scripts/collect.ts --user <login>
 ```
 
-It pages up to 1000 results per search (10 pages of 100) and reports truncation.
+It pages up to 1000 results per search (20 pages of 50), newest activity first,
+and reports truncation. A narrower scope is faster and less likely to truncate.
 Every item is classified by the mechanical table. "Their PR" is one the user
 authored, or is assigned to without holding a change request on it.
 
@@ -110,11 +116,12 @@ their change request back.
 
 1. Dedupe by `key` if the same item appears in both searches.
 2. Read `meta` first: if `truncated` is true, say coverage is partial; report
-   `skipped` counts.
+   `skipped` counts. If `scanned` is 0, check the spelling of the scope before
+   saying that nothing is waiting.
 3. For each shortlisted ball, fetch the whole thread:
 
    ```sh
-   bun --cwd="<skill-dir>" scripts/collect.ts --detail wazootech/workspace#56
+   bun --cwd="<skill-dir>" scripts/collect.ts --detail <owner>/<repo>#<number>
    ```
 
 4. Spot-check the classification against the thread. Write **one line per
@@ -133,10 +140,13 @@ When `user` differs from `viewer`, name that person in the third person instead
 of "you", and say that the list covers only what the authenticated account can
 read. Work in repositories outside that access is invisible.
 
+The list can include private repositories from several owners. Do not post it
+anywhere public.
+
 ## Notes
 
 - Script map: `args.ts` (command line), `collect.ts` (search and shortlist),
-  `detail.ts` (whole thread), `classify.ts`, `activity.ts`, `description.ts`,
+  `searches.ts` and `retry.ts` (searching), `detail.ts` (whole thread), `classify.ts`, `activity.ts`, `description.ts`,
   `handback.ts`, and `signals.ts` (rules), `order.ts` (shortlist order), `gh.ts`
   and `query.ts` (GitHub access), `types.ts` (JSON shapes), `*_test.ts` and
   `test_builders.ts` (unit tests).

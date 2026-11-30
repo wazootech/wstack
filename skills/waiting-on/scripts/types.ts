@@ -87,6 +87,8 @@ export interface Item {
 }
 
 export interface SearchPage {
+  /** All matches, including any past the 1000 GitHub will return. */
+  issueCount: number;
   nodes: (Item | null)[];
   pageInfo: { hasNextPage: boolean; endCursor: string | null };
 }

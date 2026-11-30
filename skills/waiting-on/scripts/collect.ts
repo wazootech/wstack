@@ -12,10 +12,11 @@ import { detail } from "./detail.ts";
 import { resolveLogin, searchAll, viewer } from "./gh.ts";
 import { byPriority } from "./order.ts";
 import { MOVES } from "./types.ts";
+import { buildSearches } from "./searches.ts";
 import type { Ball, Item, Move } from "./types.ts";
 
-// GitHub returns 100 items per page; 10 pages caps each search at 1000 items.
-const MAX_PAGES = 10;
+// 50 items per page; 20 pages reaches the 1000 results GitHub returns at most.
+const MAX_PAGES = 20;
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
@@ -31,11 +32,7 @@ async function main(): Promise<void> {
   const { user, scope } = parseArgs(args);
   const me = await viewer();
   const who = user === undefined ? me : await resolveLogin(user);
-  const selector = scope.includes("/") ? `repo:${scope}` : `org:${scope}`;
-  const searches = [
-    `${selector} is:open involves:${who}`,
-    `${selector} is:open is:pr review-requested:${who}`,
-  ];
+  const searches = buildSearches(who, scope);
 
   const items: Item[] = [];
   const seen = new Set<string>();
@@ -84,7 +81,7 @@ async function main(): Promise<void> {
       {
         user: who,
         viewer: me,
-        scope,
+        scope: scope ?? null,
         generatedAt: new Date().toISOString(),
         searches,
         meta: { pages, truncated, scanned: items.length, skipped, counts },
