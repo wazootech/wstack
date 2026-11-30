@@ -1,6 +1,6 @@
 ---
 name: consolidate
-description: Finds overlapping Claude Code sessions, proposes a lead session for each overlap, hands off loose ends, and says which sessions are safe to close. Use when asked to review, audit, consolidate, park, or wrap up active sessions, to find sessions that overlap, or when there are too many sessions to track.
+description: Finds overlapping coding agent sessions, proposes a lead session for each overlap, hands off loose ends, and says which sessions are safe to close. Use when asked to review, audit, consolidate, park, or wrap up active sessions, to find sessions that overlap, or when there are too many sessions to track.
 ---
 
 # Consolidate
@@ -10,12 +10,13 @@ coordinate. The user closes sessions; never close one or kill its processes.
 
 ## 1. Survey (read-only)
 
-- `ListAgents` gives the live sessions. Count yourself too.
+- List the live sessions with your agent's session list (Claude Code:
+  `ListAgents`). Count yourself too. If you cannot list them, ask the user.
 - A session inventory tool, if one is installed, can add folder, status, pull
   requests, and recent text. It may also list sessions that are no longer live,
   so match on name or id.
-- Without one, read each session's local transcript under
-  `~/.claude/projects/`.
+- Without one, read each session's local history where the agent keeps it
+  (Claude Code: `~/.claude/projects/`).
 - Per session, note: topic, issues and pull requests, worktrees and branches,
   and what it is waiting on. Unless a tool reports worktrees, check
   `git worktree list`.
@@ -41,9 +42,10 @@ go-ahead** before messaging any session.
 
 ## 3. Hand off
 
-Send each affected session one self-contained message with `SendMessage`. Tell
-each lead what it is receiving. Ask each closing or parked session to check its
-current state, save a note, and reply once with:
+Send each affected session one self-contained message (Claude Code:
+`SendMessage`). If your agent cannot message sessions, give the user each
+message to paste. Tell each lead what it is receiving. Ask each closing or
+parked session to check its current state, save a note, and reply once with:
 
 1. Open items, each with a new owner.
 2. Decisions the user still owes.
@@ -55,8 +57,8 @@ current state, save a note, and reply once with:
 Handoff notes hold no secret values. Keep unfixed security defects and personal
 details out of public repositories.
 
-Ask for a reply and leave `notify_when_idle` off. Subscribe only when no reply
-is expected, because both together report the same event twice.
+Ask for a reply, or subscribe to a notice that the session is idle (Claude Code:
+`notify_when_idle`), but not both: together they report the same event twice.
 
 ## 4. Respect approvals
 
@@ -80,5 +82,6 @@ confirm. Name any worktree, branch, or file that must not be deleted.
   user; otherwise one line at most.
 - Finish with one table: safe to close, still working, and the user's decisions,
   soonest deadline first. Say what you did not check.
-- Run `wspace check --json`, and name anything not clean that another session
-  owns instead of changing it.
+- Run the project's workspace check if it has one (for example
+  `wspace check --json`), and name anything not clean that another session owns
+  instead of changing it.

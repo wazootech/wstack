@@ -35,6 +35,9 @@ for (const skill of skills) {
   if (field("description") === "") {
     errors.push(`skills/${skill}: missing frontmatter description`);
   }
+  if (!existsSync(join(root, skill, "README.md"))) {
+    errors.push(`skills/${skill}: missing README.md`);
+  }
 }
 
 // `goodnight` is the long name of `gn`: the two differ only in their name.

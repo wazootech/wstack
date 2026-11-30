@@ -6,12 +6,15 @@
   `skills/<name>/SKILL.md`.
 - Product skills stay in their product repository.
 - The frontmatter `name` equals the directory name, and `description` is set.
+- Skills work in any agent. Describe the capability a step needs, and name one
+  agent's tool or path only as an example.
 - This repository is public: no private names, paths, or personal data.
 
 ## How to work here
 
 - Check before pushing: `bun scripts/check-skills.ts`.
-- Add each new skill to the table in `README.md`.
+- Each skill has a `README.md` for people. Keep the root `README.md` thin: one
+  table row per skill, with the details in the skill's own `README.md`.
 - `gn` and `goodnight` are one skill under two names. Edit
   `skills/gn/SKILL.md`, copy it to `skills/goodnight/SKILL.md` and set
   `name: goodnight`.
