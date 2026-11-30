@@ -12,5 +12,8 @@
 
 - Check before pushing: `bun scripts/check-skills.ts`.
 - Add each new skill to the table in `README.md`.
+- `gn` and `goodnight` are one skill under two names. Edit
+  `skills/gn/SKILL.md`, copy it to `skills/goodnight/SKILL.md` and set
+  `name: goodnight`.
 - Family-wide rules live in the
   [workspace guide](https://github.com/wazootech/workspace/blob/main/AGENTS.md#code-health-standards).

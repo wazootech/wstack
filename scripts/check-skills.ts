@@ -37,6 +37,16 @@ for (const skill of skills) {
   }
 }
 
+// `goodnight` is the long name of `gn`: the two differ only in their name.
+const unnamed = (skill: string): string => {
+  const path = join(root, skill, "SKILL.md");
+  if (!existsSync(path)) return "";
+  return readFileSync(path, "utf8").replace(/^name: .*\r?\n/m, "");
+};
+if (unnamed("gn") !== unnamed("goodnight")) {
+  errors.push("skills/goodnight: must match skills/gn apart from the name");
+}
+
 if (errors.length > 0) {
   console.error(errors.join("\n"));
   process.exit(1);
