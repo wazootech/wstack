@@ -1,5 +1,11 @@
 // Checks the layout and frontmatter of every skill: skills/<name>/SKILL.md.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import {
+  existsSync,
+  lstatSync,
+  readdirSync,
+  readFileSync,
+  readlinkSync,
+} from "node:fs";
 import { join } from "node:path";
 
 const root = join(import.meta.dirname, "..", "skills");
@@ -49,6 +55,24 @@ const unnamed = (skill: string): string => {
 };
 if (unnamed("gn") !== unnamed("goodnight")) {
   errors.push("skills/goodnight: must match skills/gn apart from the name");
+}
+
+// Agents working here search `.agents/skills` and `.claude/skills`, which link
+// to `skills/`. Without symlink support, Git checks a link out as a file holding
+// its target.
+const target = (path: string): string => {
+  try {
+    const link = lstatSync(path).isSymbolicLink();
+    const text = link ? readlinkSync(path) : readFileSync(path, "utf8");
+    return text.replaceAll("\\", "/");
+  } catch {
+    return "";
+  }
+};
+for (const folder of [".agents/skills", ".claude/skills"]) {
+  if (target(join(root, "..", folder)) !== "../skills") {
+    errors.push(`${folder}: expected a link to ../skills`);
+  }
 }
 
 if (errors.length > 0) {
