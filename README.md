@@ -13,20 +13,20 @@ npx skills add wazootech/wstack
 
 ## Skills
 
-| Skill | What it does |
-| :---- | :----------- |
-| [consolidate](skills/consolidate) | Finds overlapping agent sessions and helps close them out |
-| [gn](skills/gn) | Works toward your goal overnight. **Can merge and publish** |
-| [goodnight](skills/goodnight) | The long name for `gn` |
+| Skill                             | What it does                                                |
+| :-------------------------------- | :---------------------------------------------------------- |
+| [consolidate](skills/consolidate) | Finds overlapping agent sessions and helps close them out   |
+| [gn](skills/gn)                   | Works toward your goal overnight. **Can merge and publish** |
+| [goodnight](skills/goodnight)     | The long name for `gn`                                      |
 
 Skills about one product stay in that product's repository.
 
 ## Check
 
-With [Bun](https://bun.sh) installed; there is nothing to set up or build.
+With [Bun](https://bun.sh) installed, this sets up and checks the repository.
 
 ```bash
-bun scripts/check-skills.ts
+bun install && bun run ci
 ```
 
 Inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack),

@@ -12,7 +12,7 @@
 
 ## How to work here
 
-- Check before pushing: `bun scripts/check-skills.ts`.
+- Check before pushing: `bun install && bun run ci`.
 - Each skill has a `README.md` for people. Keep the root `README.md` thin: one
   table row per skill, with the details in the skill's own `README.md`.
 - `gn` and `goodnight` are one skill under two names. Edit
