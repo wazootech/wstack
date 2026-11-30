@@ -28,7 +28,8 @@ for (const skill of skills) {
   const text = readFileSync(path, "utf8");
   const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? "";
   const field = (key: string): string =>
-    new RegExp(`^${key}:[ \\t]*(.*)$`, "m").exec(frontmatter)?.[1]?.trim() ?? "";
+    new RegExp(`^${key}:[ \\t]*(.*)$`, "m").exec(frontmatter)?.[1]?.trim() ??
+    "";
   if (field("name") !== skill) {
     errors.push(`skills/${skill}: frontmatter name must be "${skill}"`);
   }
