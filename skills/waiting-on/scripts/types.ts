@@ -1,4 +1,4 @@
-/** Shared shapes for the read-only "balls in my court" collector. */
+/** Shared shapes for the read-only `waiting-on` collector. */
 
 export interface Actor {
   login: string;

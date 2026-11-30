@@ -1,5 +1,5 @@
 ---
-name: balls
+name: waiting-on
 description: Shows what is waiting on a person across open wazootech issues and pull requests — unanswered replies, requested reviews, fixes, merges, and assignments — for the authenticated GitHub user or any teammate. Use whenever asked "what balls are in my court?", "what balls are in <name>'s court?", "what's waiting on <name>?", "what am I blocking?", "what is <name> blocking?", or for a daily waiting-on-me rundown.
 ---
 

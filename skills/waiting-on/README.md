@@ -1,4 +1,4 @@
-# balls
+# waiting-on
 
 Shows what is waiting on a person across open GitHub issues and pull requests:
 replies, reviews, fixes and merges. It only reads; it never writes to GitHub.

@@ -19,10 +19,10 @@ replaces what is already there.
 
 | Skill                             | What it does                                                |
 | :-------------------------------- | :---------------------------------------------------------- |
-| [balls](skills/balls)             | Shows which GitHub issues and PRs are waiting on a person   |
 | [consolidate](skills/consolidate) | Finds overlapping agent sessions and helps close them out   |
 | [gn](skills/gn)                   | Works toward your goal overnight. **Can merge and publish** |
 | [goodnight](skills/goodnight)     | The long name for `gn`                                      |
+| [waiting-on](skills/waiting-on)   | Shows which GitHub issues and PRs are waiting on a person   |
 
 Skills about one product stay in that product's repository.
 

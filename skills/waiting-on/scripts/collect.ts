@@ -1,5 +1,5 @@
 /**
- * balls collector. Read-only: GitHub GraphQL search plus REST thread reads,
+ * waiting-on collector. Read-only: GitHub GraphQL search plus REST thread reads,
  * JSON on stdout, no writes and no cache file.
  *
  * Usage: collect.ts [--user login] [owner|owner/repo]
