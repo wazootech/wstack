@@ -1,0 +1,16 @@
+# AGENTS.md
+
+## What belongs here
+
+- Reusable "how we build" skills that work across repositories, one per
+  `skills/<name>/SKILL.md`.
+- Product skills stay in their product repository.
+- The frontmatter `name` equals the directory name, and `description` is set.
+- This repository is public: no private names, paths, or personal data.
+
+## How to work here
+
+- Check before pushing: `bun scripts/check-skills.ts`.
+- Add each new skill to the table in `README.md`.
+- Family-wide rules live in the
+  [workspace guide](https://github.com/wazootech/workspace/blob/main/AGENTS.md#code-health-standards).
