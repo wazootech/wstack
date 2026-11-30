@@ -11,6 +11,10 @@ Owner: [EthanThatOneKid](https://github.com/EthanThatOneKid).
 npx skills add wazootech/wstack
 ```
 
+To use one copy in several agents, clone this repository and run `bun run link`.
+It links every skill into `~/.claude/skills` and `~/.agents/skills`, and never
+replaces what is already there.
+
 ## Skills
 
 | Skill                             | What it does                                                |

@@ -5,6 +5,9 @@
 - Reusable "how we build" skills that work across repositories, one per
   `skills/<name>/SKILL.md`.
 - Product skills stay in their product repository.
+- `.agents/skills` and `.claude/skills` are links to `skills/`, so agents
+  working here find the skills. Edit only `skills/`. On Windows the links need
+  `core.symlinks=true` (or Developer Mode) when cloning.
 - The frontmatter `name` equals the directory name, and `description` is set.
 - Skills work in any agent. Describe the capability a step needs, and name one
   agent's tool or path only as an example.
