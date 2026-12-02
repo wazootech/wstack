@@ -7,8 +7,13 @@ import {
   verdicts,
 } from "./activity.ts";
 import { descriptionAsk } from "./description.ts";
-import { backWithReviewer, handedBack, handoff } from "./handback.ts";
-import { acknowledged, needsReply, requestedBy } from "./signals.ts";
+import {
+  backWithReviewer,
+  handedBack,
+  handoff,
+  requestTo,
+} from "./handback.ts";
+import { acknowledged, mentions, needsReply, requestedBy } from "./signals.ts";
 import { MOVES } from "./types.ts";
 import type { Ball, Item, Move } from "./types.ts";
 
@@ -19,6 +24,7 @@ export function classify(
   item: Item,
   user: string,
   searchRequested = false,
+  mayMerge = true,
 ): Ball | null {
   if (
     item.closed ||
@@ -58,20 +64,22 @@ export function classify(
       !holding.some((v) => v.author === a.author);
     return !pushedPast && !handedBack(item, a);
   });
-  // Only the newest message counts: a thumbs-up on it clears the older ones.
-  const newest = open[0];
-  const seen = newest !== undefined && acknowledged(newest.thumbs, user);
-  const lastAsk =
-    newest !== undefined &&
-    !seen &&
-    (newest.state === "CHANGES_REQUESTED" || needsReply(newest.body, user))
-      ? [newest]
-      : [];
+  // A thumbs-up on a message clears it and everything older.
+  const thumbed = open.findIndex((a) => acknowledged(a.thumbs, user));
+  const seen = thumbed !== -1;
+  const fresh = seen ? open.slice(0, thumbed) : open;
+  // Later chatter does not answer an ask. On an item that is not the user's, an
+  // older question was likely for someone else unless it names them. An older
+  // change request is Fix while it stands.
+  const lastAsk = fresh.find((a, i) => {
+    const blocks = a.state === "CHANGES_REQUESTED";
+    if (i === 0) return blocks || needsReply(a.body, user);
+    const own = userAuthored || assigned;
+    return !blocks && (own ? needsReply : mentions)(a.body, user);
+  });
   const asks = newestFirst([
-    ...lastAsk,
-    ...threadAsks(item, user, asked).filter(
-      (a) => !(theirs && handedBack(item, a)),
-    ),
+    ...(lastAsk ? [lastAsk] : []),
+    ...threadAsks(item, user).filter((a) => !(theirs && handedBack(item, a))),
     // A requested review already answers for a mention in the description.
     ...(seen || asked ? [] : descriptionAsk(item, user)),
   ]);
@@ -91,6 +99,10 @@ export function classify(
     Merge:
       isPr &&
       userAuthored &&
+      mayMerge &&
+      !item.isInMergeQueue &&
+      // One approval is not enough where the branch requires more.
+      item.reviewDecision !== "REVIEW_REQUIRED" &&
       others.some((v) => v.state === "APPROVED") &&
       blockers.length === 0 &&
       green,
@@ -99,10 +111,12 @@ export function classify(
   const moves = MOVES.filter((m) => owed[m]);
   if (moves.length === 0) return null;
 
-  // An open ask, else other news, a standing verdict, or a returned review.
+  // An open ask, else the review request, other news, a standing verdict, or a
+  // returned review.
   const waiting =
     asks[0] ??
-    open.find((a) => !acknowledged(a.thumbs, user)) ??
+    (owed.Review && asked ? requestTo(item, user) : undefined) ??
+    fresh[0] ??
     (userAuthored ? (holding[0] ?? others[0]) : undefined) ??
     reReview;
 

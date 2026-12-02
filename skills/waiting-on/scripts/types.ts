@@ -41,7 +41,8 @@ export interface ReviewNode {
 }
 
 export interface ReviewRequestNode {
-  requestedReviewer: { login?: string; name?: string } | null;
+  /** Empty for a team: naming it would need another token scope. */
+  requestedReviewer: { login?: string } | null;
 }
 
 export interface ReviewThreadNode {
@@ -53,6 +54,7 @@ export interface ReviewThreadNode {
 
 export interface RequestEvent {
   createdAt: string;
+  actor?: { login: string } | null;
   requestedReviewer: { login?: string } | null;
 }
 
@@ -70,7 +72,12 @@ export interface Item {
   merged?: boolean;
   isDraft?: boolean;
   mergeable?: string | null;
-  repository: { nameWithOwner: string; isArchived: boolean };
+  repository: {
+    nameWithOwner: string;
+    isArchived: boolean;
+    /** What the authenticated account may do, whoever the search is about. */
+    viewerPermission?: string | null;
+  };
   author: Actor | null;
   assignees: { nodes: { login: string }[] };
   comments: { nodes: CommentNode[] };
@@ -78,6 +85,9 @@ export interface Item {
   latestOpinionatedReviews?: { nodes: ReviewNode[] };
   reviewRequests?: { nodes: ReviewRequestNode[] };
   reviewThreads?: { nodes: ReviewThreadNode[] };
+  isInMergeQueue?: boolean;
+  /** Null when the branch requires no review. */
+  reviewDecision?: string | null;
   statusCheckRollup?: { state: string } | null;
   headRefOid?: string;
   /** The head commit only. */

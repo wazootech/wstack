@@ -1,13 +1,23 @@
 /** gh CLI wrapper. The GraphQL query is piped through stdin: PowerShell
  * mangles inline `-f query=...`, but `-F query=@-` works everywhere. */
 import { spawn } from "node:child_process";
-import { SEARCH_QUERY } from "./query.ts";
-import { retrying } from "./retry.ts";
-import type { Item, SearchPage } from "./types.ts";
+import process from "node:process";
 
-function run(args: string[], input?: string): Promise<string> {
+/** Forced terminal output would put color codes in the JSON. */
+function plain(): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = { ...process.env, NO_COLOR: "1" };
+  delete env.GH_FORCE_TTY;
+  delete env.CLICOLOR_FORCE;
+  return env;
+}
+
+function run(
+  args: string[],
+  input?: string,
+  usable: (out: string) => boolean = () => false,
+): Promise<string> {
   return new Promise((resolve, reject) => {
-    const child = spawn("gh", args);
+    const child = spawn("gh", args, { env: plain() });
     const out: string[] = [];
     const err: string[] = [];
     child.stdout.setEncoding("utf8").on("data", (c: string) => out.push(c));
@@ -20,7 +30,7 @@ function run(args: string[], input?: string): Promise<string> {
       );
     });
     child.on("close", (code) => {
-      if (code === 0) resolve(out.join(""));
+      if (code === 0 || usable(out.join(""))) resolve(out.join(""));
       else reject(new Error(err.join("").trim() || `gh ${args[0]} failed`));
     });
     // gh can exit before reading its input; the exit code reports that.
@@ -31,6 +41,33 @@ function run(args: string[], input?: string): Promise<string> {
 
 export async function ghJson(args: string[]): Promise<unknown> {
   return JSON.parse(await run(args)) as unknown;
+}
+
+/** Every page of a REST list, as one JSON value per line in any gh version. */
+export async function ghList(path: string): Promise<unknown[]> {
+  const url = `${path}?per_page=100`;
+  const text = await run(["api", "--paginate", url, "--jq", ".[]"]);
+  return text
+    .split("\n")
+    .filter((line) => line.trim() !== "")
+    .map((line) => JSON.parse(line) as unknown);
+}
+
+function hasResults(out: string): boolean {
+  try {
+    const body = JSON.parse(out) as { data?: { search?: unknown } | null };
+    return Boolean(body.data?.search);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * A GraphQL query. gh fails when any part of the answer does, even if the rest
+ * is there, so a body with search results is returned for the caller to read.
+ */
+export function ghGraphql(args: string[], query: string): Promise<string> {
+  return run(["api", "graphql", ...args, "-F", "query=@-"], query, hasResults);
 }
 
 export async function ghText(args: string[]): Promise<string> {
@@ -51,61 +88,7 @@ export async function resolveLogin(login: string): Promise<string> {
     return await ghText(["api", `users/${login}`, "--jq", ".login"]);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    if (!/not found|404/i.test(message)) throw error;
+    if (!/HTTP 404/.test(message)) throw error;
     throw new Error(`no GitHub user named ${login}`);
   }
-}
-
-export interface SearchResult {
-  items: Item[];
-  pages: number;
-  truncated: boolean;
-}
-
-export async function searchAll(
-  search: string,
-  maxPages = 20,
-  request: (args: string[], input: string) => Promise<string> = run,
-): Promise<SearchResult> {
-  const items: Item[] = [];
-  let after: string | null = null;
-  let pages = 0;
-  let returned = 0;
-  while (pages < maxPages) {
-    const args = ["api", "graphql", "-f", `search=${search}`];
-    if (after === null) {
-      args.push("-F", "after=null");
-    } else {
-      args.push("-f", `after=${after}`);
-    }
-    args.push("-F", "query=@-");
-    const text = await retrying(() => request(args, SEARCH_QUERY));
-    const result = JSON.parse(text) as {
-      data?: { search: SearchPage };
-      errors?: { message: string }[];
-    };
-    if (result.errors?.length) {
-      throw new Error(
-        `GitHub GraphQL error: ${result.errors
-          .map((e) => e.message)
-          .join("; ")}`,
-      );
-    }
-    if (result.data === undefined) {
-      throw new Error("GitHub GraphQL returned no data");
-    }
-    const page = result.data.search;
-    for (const node of page.nodes) {
-      if (node !== null) items.push(node);
-    }
-    pages++;
-    returned += page.nodes.length;
-    // Past 1000 results GitHub reports no next page, so compare with the count.
-    if (!page.pageInfo.hasNextPage) {
-      return { items, pages, truncated: page.issueCount > returned };
-    }
-    after = page.pageInfo.endCursor;
-    if (after === null) break;
-  }
-  return { items, pages, truncated: after !== null || pages === maxPages };
 }

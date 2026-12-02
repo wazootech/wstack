@@ -35,9 +35,9 @@ function comment(author: string, body: string, reacted = false) {
 }
 
 test("noise is filtered by content, not by account", () => {
-  strictEqual(isNoise("all checks have passed"), true);
-  strictEqual(isNoise("bump foo from 1.0.0 to 1.0.1"), true);
-  strictEqual(isNoise("Can you take a look at this?"), false);
+  strictEqual(isNoise("all checks have passed", VIEWER), true);
+  strictEqual(isNoise("bump foo from 1.0.0 to 1.0.1", VIEWER), true);
+  strictEqual(isNoise("Can you take a look at this?", VIEWER), false);
 });
 
 test("an assigned issue is Assigned, not Fix", () => {
@@ -62,7 +62,7 @@ test("a team request counts only when the user's search matched", () => {
   const team = item({
     __typename: "PullRequest",
     reviewRequests: {
-      nodes: [{ requestedReviewer: { name: "eng" } }],
+      nodes: [{ requestedReviewer: {} }],
     },
   });
   strictEqual(classify(team, VIEWER, true)?.move, "Review");
@@ -240,4 +240,19 @@ test("an approved green PR authored by me is Merge", () => {
     },
   });
   strictEqual(classify(pr, VIEWER)?.move, "Merge");
+});
+
+test("a short ask about CI or a deploy is not noise", () => {
+  for (const body of [
+    "Could you deploy this?",
+    `@${VIEWER} please fix the CI`,
+    "\u3053\u306e preview \u306f\u6b63\u3057\u3044\u3067\u3059\u304b\uff1f",
+  ]) {
+    const asked = item({
+      author: { login: VIEWER, __typename: "User" },
+      comments: { nodes: [comment("someone", body)] },
+    });
+    strictEqual(classify(asked, VIEWER)?.move, "Reply", body);
+  }
+  strictEqual(isNoise("Preview: https://x.dev/?id=1", VIEWER), true);
 });

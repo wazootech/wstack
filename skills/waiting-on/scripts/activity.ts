@@ -74,7 +74,10 @@ export function actionsBy(item: Item, user: string): Activity[] {
 const latest = (list: Activity[]) => newestFirst(list)[0]?.createdAt ?? "";
 
 export function involved(item: Item, user: string, asked: boolean): boolean {
-  const said = conversation(item).filter((a) => !isNoise(a.body));
+  const said = [
+    ...conversation(item),
+    ...threads(item).flatMap((t) => t.comments),
+  ];
   return (
     item.author?.login === user ||
     item.assignees.nodes.some((a) => a.login === user) ||
@@ -103,7 +106,7 @@ export function unanswered(item: Item, user: string): Activity[] {
       (a) =>
         a.author !== user &&
         a.createdAt > since &&
-        !isNoise(a.body) &&
+        !isNoise(a.body, user) &&
         a.state !== "APPROVED" &&
         a.state !== "DISMISSED" &&
         (a.state !== "CHANGES_REQUESTED" || blocking.has(a.author)),
@@ -116,11 +119,7 @@ export function unanswered(item: Item, user: string): Activity[] {
  * comment or verdict answers them. An empty comment review does not: that is how
  * GitHub records a reply in some other thread.
  */
-export function threadAsks(
-  item: Item,
-  user: string,
-  asked: boolean,
-): Activity[] {
+export function threadAsks(item: Item, user: string): Activity[] {
   const answered = latest(
     [...conversation(item), ...verdicts(item)].filter(
       (a) =>
@@ -133,7 +132,7 @@ export function threadAsks(
     const theirs =
       comments.some((c) => c.author === user) ||
       item.author?.login === user ||
-      asked;
+      mentions(tail.body, user);
     const waiting =
       theirs && tail.createdAt > answered && !acknowledged(tail.thumbs, user);
     return waiting ? [tail] : [];

@@ -48,3 +48,15 @@ test("a longer login or a team does not put a ball in my court", () => {
 test("a mention in another casing does", () => {
   strictEqual(mentioning(`cc @${ME.toUpperCase()}`)?.move, "Reply");
 });
+
+test("code, quoted lines, and hidden comments mention nobody", () => {
+  for (const text of [
+    "`@pat`",
+    "```py\n@pat\ndef f(): ...\n```",
+    "> @pat can you look?\n\nDone.",
+    "<!-- @pat -->",
+  ]) {
+    strictEqual(mentions(text, "pat"), false, text);
+  }
+  strictEqual(mentions("> quoted\n\n@pat your turn", "pat"), true);
+});

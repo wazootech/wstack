@@ -2,21 +2,24 @@
  * waiting-on collector. Read-only: GitHub GraphQL search plus REST thread reads,
  * JSON on stdout, no writes and no cache file.
  *
- * Usage: collect.ts [--user login] [owner|owner/repo]
+ * Usage: collect.ts [--user login] [--all] [owner|owner/repo]
  *        collect.ts --detail owner/repo#number
  */
 import process from "node:process";
 import { parseArgs } from "./args.ts";
 import { classify } from "./classify.ts";
 import { detail } from "./detail.ts";
-import { resolveLogin, searchAll, viewer } from "./gh.ts";
-import { byPriority } from "./order.ts";
+import { resolveLogin, viewer } from "./gh.ts";
+import { byPriority, isStale } from "./order.ts";
 import { MOVES } from "./types.ts";
-import { buildSearches } from "./searches.ts";
+import { buildSearches, searchAll } from "./searches.ts";
 import type { Ball, Item, Move } from "./types.ts";
 
-// 50 items per page; 20 pages reaches the 1000 results GitHub returns at most.
-const MAX_PAGES = 20;
+// About 20 KB of JSON. Many agents cut off longer command output.
+const SHOWN = 40;
+
+// Permissions that cannot merge: an outside contributor waits for a maintainer.
+const READERS = ["READ", "TRIAGE"];
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
@@ -29,7 +32,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  const { user, scope } = parseArgs(args);
+  const { user, scope, all } = parseArgs(args);
   const me = await viewer();
   const who = user === undefined ? me : await resolveLogin(user);
   const searches = buildSearches(who, scope);
@@ -38,12 +41,14 @@ async function main(): Promise<void> {
   const seen = new Set<string>();
   let pages = 0;
   let truncated = false;
+  const withheld: string[] = [];
   // Hits of the review-requested search, which also covers the user's teams.
   const requested = new Set<string>();
   for (const search of searches) {
-    const result = await searchAll(search, MAX_PAGES);
+    const result = await searchAll(search);
     pages += result.pages;
     truncated ||= result.truncated;
+    withheld.push(...result.withheld);
     for (const item of result.items) {
       const key = `${item.repository.nameWithOwner}#${item.number}`;
       if (search.includes("review-requested:")) requested.add(key);
@@ -64,18 +69,22 @@ async function main(): Promise<void> {
       skipped.archived++;
     } else {
       const key = `${item.repository.nameWithOwner}#${item.number}`;
-      const ball = classify(item, who, requested.has(key));
+      // GitHub tells only the authenticated account's permission.
+      const permission = item.repository.viewerPermission ?? "";
+      const mayMerge = who !== me || !READERS.includes(permission);
+      const ball = classify(item, who, requested.has(key), mayMerge);
       if (ball === null) skipped.notActionable++;
       else balls.push(ball);
     }
   }
-  balls.sort(byPriority);
+  balls.sort(byPriority());
 
   const counts = Object.fromEntries(MOVES.map((move) => [move, 0])) as Record<
     Move,
     number
   >;
   for (const ball of balls) counts[ball.move]++;
+  const shown = all ? balls : balls.slice(0, SHOWN);
   console.log(
     JSON.stringify(
       {
@@ -84,8 +93,17 @@ async function main(): Promise<void> {
         scope: scope ?? null,
         generatedAt: new Date().toISOString(),
         searches,
-        meta: { pages, truncated, scanned: items.length, skipped, counts },
-        balls,
+        meta: {
+          pages,
+          truncated,
+          withheld: { count: withheld.length, reasons: [...new Set(withheld)] },
+          scanned: items.length,
+          skipped,
+          counts,
+          stale: balls.filter((ball) => isStale(ball)).length,
+          notShown: balls.length - shown.length,
+        },
+        balls: shown,
       },
       null,
       2,

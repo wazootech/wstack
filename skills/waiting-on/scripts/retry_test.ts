@@ -29,3 +29,10 @@ test("other errors fail at once", async () => {
   await rejects(retrying(attempt, [0, 0]), /HTTP 401/);
   strictEqual(calls.count, 1);
 });
+
+test("a query GitHub gave up on is tried again", async () => {
+  const message = "gh: Something went wrong while executing your query.";
+  const { calls, attempt } = failing(1, message);
+  strictEqual(await retrying(attempt, [0, 0]), "done");
+  strictEqual(calls.count, 2);
+});

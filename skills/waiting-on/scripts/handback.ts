@@ -63,3 +63,19 @@ export function handoff(item: Item, user: string, block: Activity): Activity {
     createdAt: at > block.createdAt ? at : block.createdAt,
   };
 }
+
+/** The latest review request to the user, else to a team they may be in. */
+export function requestTo(item: Item, user: string): Activity | undefined {
+  const direct = requestedBy(item, user);
+  const event = (item.requests?.nodes ?? [])
+    .filter((e) =>
+      direct
+        ? e.requestedReviewer?.login === user
+        : e.requestedReviewer?.login === undefined,
+    )
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+    .at(-1);
+  if (event === undefined) return undefined;
+  const author = event.actor?.login ?? item.author?.login ?? "unknown";
+  return { author, body: "", createdAt: event.createdAt };
+}

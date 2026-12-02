@@ -1,6 +1,7 @@
-import { deepStrictEqual } from "node:assert/strict";
+import { deepStrictEqual, strictEqual } from "node:assert/strict";
 import { test } from "node:test";
-import { mine, moves, review, reviewed } from "./test_builders.ts";
+import { classify } from "./classify.ts";
+import { ME, mine, moves, review, reviewed } from "./test_builders.ts";
 import type { Item } from "./types.ts";
 
 const approved = (patch: Partial<Item>) =>
@@ -26,4 +27,18 @@ test("pending or expected checks are not Merge", () => {
 
 test("an unapproved pull request with no checks is not Merge", () => {
   deepStrictEqual(moves(mine({ statusCheckRollup: null })), []);
+});
+
+test("one approval is not Merge where the branch requires more", () => {
+  const item = approved({ reviewDecision: "REVIEW_REQUIRED" });
+  deepStrictEqual(moves(item), []);
+  deepStrictEqual(moves(approved({ reviewDecision: "APPROVED" })), ["Merge"]);
+});
+
+test("an author who cannot merge waits for a maintainer", () => {
+  strictEqual(classify(approved({}), ME, false, false), null);
+});
+
+test("a pull request in a merge queue is not Merge", () => {
+  deepStrictEqual(moves(approved({ isInMergeQueue: true })), []);
 });
