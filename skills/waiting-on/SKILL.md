@@ -105,10 +105,10 @@ clears that Reply only. Agent-signed comments count as human.
   newest review threads, and the 20 newest review requests.
 
 The JSON has `user` (whose court), `viewer` (who is authenticated), `scope`,
-`searches`, and `meta` (`pages`, `truncated`, `scanned`, `skipped`, `counts`)
-alongside `balls`. Each ball carries `key`, `move`, `secondary`, `title`, `url`,
-`repo`, `number`, `who`, `since`, and `evidence`; see `scripts/types.ts` for the
-full shape. `who` and `since` name the open ask, else the newest news the user
+`generatedAt` (when it ran), `searches`, and `meta` (`pages`, `truncated`,
+`scanned`, `skipped`, `counts`) alongside `balls`. Each ball carries `key`,
+`move`, `secondary`, `title`, `url`, `repo`, `number`, `who`, `since`, and
+`evidence`; see `scripts/types.ts` for the full shape. `who` and `since` name the open ask, else the newest news the user
 has not answered, else a verdict still standing on their PR, else who handed
 their change request back.
 
