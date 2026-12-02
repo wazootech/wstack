@@ -7,6 +7,7 @@ import {
   readlinkSync,
 } from "node:fs";
 import { join } from "node:path";
+import { stale } from "./alias.ts";
 
 const root = join(import.meta.dirname, "..", "skills");
 const errors: string[] = [];
@@ -47,14 +48,9 @@ for (const skill of skills) {
   }
 }
 
-// `goodnight` is the long name of `gn`: the two differ only in their name.
-const unnamed = (skill: string): string => {
-  const path = join(root, skill, "SKILL.md");
-  if (!existsSync(path)) return "";
-  return readFileSync(path, "utf8").replace(/^name: .*\r?\n/m, "");
-};
-if (unnamed("gn") !== unnamed("goodnight")) {
-  errors.push("skills/goodnight: must match skills/gn apart from the name");
+// `goodnight` is the long name of `gn`: its files are generated from it.
+for (const { file } of stale()) {
+  errors.push(`skills/goodnight/${file}: out of date, run "bun run sync"`);
 }
 
 // Agents working here search `.agents/skills` and `.claude/skills`, which link
