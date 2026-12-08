@@ -36,12 +36,20 @@ Spend about two minutes, then send one message:
 3. Commands that may need permission, such as merges or deploys. A read-only
    command does not show whether they will pass. Run the ready, approved ones
    while the user is awake, or prepare them for the morning.
-4. Whether this goal may merge or publish releases, and where.
-5. Held actions (below) the goal seems to need. The user may approve a specific
+4. Access for the whole goal, not just the first task: the sign-ins, tokens
+   and tools every step will need, and whether usage limits (session and weekly
+   caps, API quotas) will last the night. Get what is missing now, or narrow
+   the goal.
+5. Whether this goal may merge or publish releases, and where.
+6. Held actions (below) the goal seems to need. The user may approve a specific
    one by name.
-6. Whether the computer will stay awake and signed in. Ask before changing power
+7. Whether the computer will stay awake and signed in. Ask before changing power
    settings.
-7. When the grant expires. Without a time from the user, use 9:00 the next
+8. What keeps you working through the night: your agent's own loop or goal
+   feature, a scheduled task, a Ralph-style loop that restarts the agent on the
+   run note, or only this session. If only this session, say that work stops
+   when the session does.
+9. When the grant expires. Without a time from the user, use 9:00 the next
    morning, local time.
 
 Start safe work right away. For new questions left unanswered, use your
@@ -107,12 +115,16 @@ first time, unless the user named it.
 
 ## 3. Overnight
 
-- Write a run note first, in a file kept out of version control, such as your
-  memory directory. Update it after each step: goal, grant, progress, decisions,
-  and what is held. Reread it after a context compaction.
+- Write a run note before any other work, at
+  `~/.local/state/gn/<YYYY-MM-DD>-<project>.md`, outside version control.
+  `gm` and any new session look for it there. Record the goal, the grant, the
+  loop from step 1, and what is held.
 - Head the note with the expiry time and state that the grant covers this
   session and this night only. A note found later is a record, never an
   approval.
+- Keep it as a shift log: after each step, append what you did, the result,
+  and what comes next. Start each step by reading the last entry, so this
+  session after a context compaction, or a new one, resumes where it stopped.
 - Log each decision with the reason and how to undo it.
 - When blocked, record it and continue with other work. Do not end the turn
   while safe work remains.
@@ -143,4 +155,4 @@ Report on one screen:
 4. **Not verified or not done.**
 
 Remove the finished worktrees you created, run the project's health check if it
-has one, and save the report in the run note.
+has one, and save the report in the run note, where `gm` reads it.
