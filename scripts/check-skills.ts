@@ -47,16 +47,6 @@ for (const skill of skills) {
   }
 }
 
-// `goodnight` is the long name of `gn`: the two differ only in their name.
-const unnamed = (skill: string): string => {
-  const path = join(root, skill, "SKILL.md");
-  if (!existsSync(path)) return "";
-  return readFileSync(path, "utf8").replace(/^name: .*\r?\n/m, "");
-};
-if (unnamed("gn") !== unnamed("goodnight")) {
-  errors.push("skills/goodnight: must match skills/gn apart from the name");
-}
-
 // Agents working here search `.agents/skills` and `.claude/skills`, which link
 // to `skills/`. Without symlink support, Git checks a link out as a file holding
 // its target.

@@ -1,8 +1,7 @@
 # gn
 
 Hand your agent a goal before bed. It asks its questions while you're awake,
-works through the night and leaves a one-screen report. `goodnight` is the same
-skill under its long name.
+works through the night and leaves a one-screen report.
 
 > [!CAUTION]
 > This skill can let an agent **merge code and publish releases while you
@@ -17,7 +16,7 @@ Invoke it the way your agent runs skills, for example:
 
 ```text
 /gn fix the flaky tests
-/goodnight upgrade the dependencies. Do not publish.
+/gn upgrade the dependencies. Do not publish.
 ```
 
 | When      | What happens                                                                      |
