@@ -21,6 +21,7 @@ replaces what is already there.
 | :-------------------------------- | :---------------------------------------------------------- |
 | [consolidate](skills/consolidate) | Finds overlapping agent sessions and helps close them out   |
 | [gn](skills/gn)                   | Works toward your goal overnight. **Can merge and publish** |
+| [kiss](skills/kiss)               | Keeps writing short and clear                               |
 | [mergeable](skills/mergeable)     | Says whether a pull request is ready to merge, and why      |
 | [waiting-on](skills/waiting-on)   | Shows which GitHub issues and PRs are waiting on a person   |
 
