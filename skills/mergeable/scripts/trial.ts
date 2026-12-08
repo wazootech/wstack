@@ -6,8 +6,9 @@ import { must, run, shell } from "./exec.ts";
 import type { Facts, Trial } from "./types.ts";
 
 /**
- * Fetches into `dir`'s repository, merges `facts.head` into the base, and runs
- * `commands` there only when `runCommands` is set. Always removes the worktree.
+ * trial fetches into `dir`'s repository, merges `facts.head` into the base
+ * in a temporary worktree, and runs `commands` there only when `runCommands`
+ * is set. It always removes the worktree.
  */
 export function trial(
   dir: string,

@@ -10,12 +10,14 @@ function plain(): NodeJS.ProcessEnv {
   return env;
 }
 
+/** Ran is a finished process: whether it succeeded, and its output. */
 export interface Ran {
   ok: boolean;
   out: string;
   err: string;
 }
 
+/** run runs a program without a shell and returns how it went. */
 export function run(
   bin: string,
   args: string[],
@@ -32,13 +34,17 @@ export function run(
   return { ok: r.status === 0, out: r.stdout ?? "", err: r.stderr ?? "" };
 }
 
+/** must runs a program and returns its output, or throws on failure. */
 export function must(bin: string, args: string[], cwd?: string): string {
   const r = run(bin, args, { cwd });
   if (!r.ok) throw new Error(r.err.trim() || `${bin} ${args[0]} failed`);
   return r.out.trim();
 }
 
-/** A GraphQL query, piped on stdin: PowerShell mangles inline queries. */
+/**
+ * graphql runs a GitHub GraphQL query, piped on stdin: PowerShell mangles
+ * inline queries.
+ */
 export function graphql(query: string, vars: Record<string, string>): unknown {
   const fields = Object.entries(vars).flatMap(([k, v]) => ["-F", `${k}=${v}`]);
   const r = run("gh", ["api", "graphql", ...fields, "-F", "query=@-"], {
@@ -48,7 +54,10 @@ export function graphql(query: string, vars: Record<string, string>): unknown {
   return JSON.parse(r.out) as unknown;
 }
 
-/** One configured command through the system shell, with its output's end. */
+/**
+ * shell runs one configured command through the system shell, and keeps the
+ * end of its output.
+ */
 export function shell(command: string, cwd: string): Ran {
   const r = spawnSync(command, {
     cwd,

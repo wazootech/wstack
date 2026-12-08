@@ -34,7 +34,7 @@ function reviews(v: unknown): Review[] {
   }));
 }
 
-/** A check run or commit status, reduced to pass, fail or pending. */
+/** toCheck reduces a check run or commit status to pass, fail or pending. */
 export function toCheck(n: Raw): Check {
   if (n.__typename === "CheckRun") {
     const done = n.status === "COMPLETED";
@@ -55,6 +55,7 @@ export function toCheck(n: Raw): Check {
   return { name: String(n.context), state };
 }
 
+/** toFacts turns a GraphQL pull request into facts. */
 export function toFacts(repo: string, number: number, pr: Raw): Facts {
   const files = pr.files as { totalCount: number };
   const commit = nodes(pr.commits)[0]?.commit as Raw | undefined;
@@ -81,6 +82,7 @@ export function toFacts(repo: string, number: number, pr: Raw): Facts {
   };
 }
 
+/** readFacts reads one pull request from GitHub. */
 export function readFacts(repo: string, number: number): Facts {
   const [owner, name] = repo.split("/");
   const body = graphql(QUERY, { owner, name, number: String(number) }) as {
@@ -91,7 +93,10 @@ export function readFacts(repo: string, number: number): Facts {
   return toFacts(repo, number, pr);
 }
 
-/** The base branch's config, so a pull request cannot loosen its own rules. */
+/**
+ * readConfig reads the base branch's config, so a pull request cannot loosen
+ * its own rules.
+ */
 export function readConfig(repo: string, base: string): Config {
   const path = `repos/${repo}/contents/${CONFIG_PATH}?ref=${encodeURIComponent(base)}`;
   const r = run("gh", [

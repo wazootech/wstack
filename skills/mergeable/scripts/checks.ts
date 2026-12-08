@@ -1,12 +1,17 @@
 /** Checks for the rules that need more than one line. */
 import type { Config, Facts, Outcome, Review, Trial } from "./types.ts";
 
+/** Check is one rule's outcome and its detail. */
 export type Check = [Outcome, string];
 
-/** GraphQL gives bots without the `[bot]` suffix that REST adds. */
+/**
+ * login normalizes a GitHub login for comparison. GraphQL gives bots without
+ * the `[bot]` suffix that REST adds.
+ */
 export const login = (name: string): string =>
   name.replace(/\[bot\]$/i, "").toLowerCase();
 
+/** checks fails on any failing check run or status, and waits while one runs. */
 export function checks(facts: Facts): Check {
   if (facts.checks.length === 0) return ["unknown", "no checks reported"];
   const failed = facts.checks.filter((c) => c.state === "fail");
@@ -20,6 +25,7 @@ export function checks(facts: Facts): Check {
   return ["pass", `${facts.checks.length} passing`];
 }
 
+/** conflicts reads GitHub's own merge test. */
 export function conflicts(facts: Facts): Check {
   if (facts.mergeable === "CONFLICTING")
     return ["fail", "GitHub reports conflicts"];
@@ -27,10 +33,15 @@ export function conflicts(facts: Facts): Check {
   return ["unknown", "GitHub has not computed mergeability yet"];
 }
 
+/** withState lists the reviewers whose review has the given state. */
 export function withState(reviews: Review[], state: string): string[] {
   return reviews.filter((r) => r.state === state).map((r) => r.login);
 }
 
+/**
+ * requiredReviewers waits until each required login has reviewed the head
+ * commit.
+ */
 export function requiredReviewers(facts: Facts, config: Config): Check {
   const missing: string[] = [];
   const stale: string[] = [];
@@ -47,6 +58,7 @@ export function requiredReviewers(facts: Facts, config: Config): Check {
   return ["pending", parts.filter(Boolean).join("; ")];
 }
 
+/** protectedPaths fails when the pull request changes a protected path. */
 export function protectedPaths(facts: Facts, config: Config): Check {
   const hit = facts.files.filter((f) =>
     config.protectedPaths.some((p) => f === p || f.startsWith(p)),
@@ -56,6 +68,7 @@ export function protectedPaths(facts: Facts, config: Config): Check {
   return ["pass", "no protected paths changed"];
 }
 
+/** trialMerge reports the trial merge, or that it was not run. */
 export function trialMerge(trial: Trial | undefined): Check {
   if (trial === undefined) return ["unknown", "not run; pass --trial"];
   if (trial.conflicts.length > 0) {
@@ -64,6 +77,7 @@ export function trialMerge(trial: Trial | undefined): Check {
   return ["pass", "merges cleanly with the current base"];
 }
 
+/** commands reports the configured commands run on the trial merge. */
 export function commands(trial: Trial | undefined): Check {
   if (trial === undefined || !trial.ran)
     return ["unknown", "not run; pass --run"];

@@ -1,5 +1,6 @@
 /** Command-line arguments for the mergeable collector. */
 
+/** Args is the command line of the mergeable collector. */
 export interface Args {
   repo: string;
   number: number;
@@ -24,6 +25,7 @@ function target(value: string): { repo: string; number: number } {
   return { repo: m[1], number: Number(m[2]) };
 }
 
+/** parseArgs reads the command line, and fails on anything it does not know. */
 export function parseArgs(argv: string[]): Args {
   const rest = [...argv];
   const take = (flag: string): boolean => {

@@ -2,6 +2,10 @@
 import { RULES } from "./types.ts";
 import type { Config, Level, RuleId } from "./types.ts";
 
+/**
+ * CONFIG_PATH is where a repository keeps its rules, read from the base
+ * branch.
+ */
 export const CONFIG_PATH = ".github/mergeable.json";
 
 const LEVELS: Record<RuleId, Level> = {
@@ -20,7 +24,10 @@ const LEVELS: Record<RuleId, Level> = {
   commands: "block",
 };
 
-/** The opinionated defaults, used for every field a repository leaves out. */
+/**
+ * defaults returns the opinionated defaults, used for every field a repository
+ * leaves out.
+ */
 export function defaults(): Config {
   return {
     minApprovals: 0,
@@ -66,7 +73,10 @@ function levels(value: unknown): Record<RuleId, Level> {
   return out;
 }
 
-/** Merges a parsed config over the defaults; unknown keys are an error. */
+/**
+ * parseConfig merges a parsed config over the defaults; unknown keys are an
+ * error.
+ */
 export function parseConfig(raw: unknown): Config {
   const config = defaults();
   if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {

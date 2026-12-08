@@ -74,7 +74,7 @@ function check(rule: RuleId, f: Facts, c: Config, t?: Trial): Check {
   }
 }
 
-/** One result per rule that is not turned off. */
+/** evaluate returns one result per rule that is not turned off. */
 export function evaluate(f: Facts, c: Config, t?: Trial): RuleResult[] {
   return (
     (Object.keys(c.levels) as RuleId[])
@@ -88,7 +88,10 @@ export function evaluate(f: Facts, c: Config, t?: Trial): RuleResult[] {
   );
 }
 
-/** A blocker that failed outranks one still waiting; caveats only soften. */
+/**
+ * verdict combines rule results: a blocker that failed outranks one still
+ * waiting, and caveats only soften.
+ */
 export function verdict(results: RuleResult[]): Verdict {
   const open = results.filter((r) => r.outcome !== "pass");
   const blocks = open.filter((r) => r.level === "block");

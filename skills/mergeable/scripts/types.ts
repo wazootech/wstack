@@ -1,9 +1,9 @@
 /** Shared types for the mergeable collector. */
 
-/** How a rule failure counts toward the verdict. */
+/** Level is how a rule failure counts toward the verdict. */
 export type Level = "block" | "caveat" | "off";
 
-/** Every rule the collector checks, by id. */
+/** RULES lists every rule the collector checks, by id. */
 export const RULES = [
   "draft",
   "checks",
@@ -19,9 +19,14 @@ export const RULES = [
   "trialMerge",
   "commands",
 ] as const;
+
+/** RuleId is the id of one rule in RULES. */
 export type RuleId = (typeof RULES)[number];
 
-/** A repository's rules, from `.github/mergeable.json` on the base branch. */
+/**
+ * Config is a repository's rules, from `.github/mergeable.json` on the base
+ * branch.
+ */
 export interface Config {
   /** Approving reviews needed, counting each reviewer's latest opinion. */
   minApprovals: number;
@@ -41,20 +46,23 @@ export interface Config {
   levels: Record<RuleId, Level>;
 }
 
-/** One review: its author's login, state, and the commit it reviewed. */
+/**
+ * Review is one review: its author's login, state, and the commit it
+ * reviewed.
+ */
 export interface Review {
   login: string;
   state: string;
   commit: string;
 }
 
-/** One check run or commit status, reduced to its outcome. */
+/** Check is one check run or commit status, reduced to its outcome. */
 export interface Check {
   name: string;
   state: "pass" | "fail" | "pending";
 }
 
-/** What the collector read from GitHub about one pull request. */
+/** Facts is what the collector read from GitHub about one pull request. */
 export interface Facts {
   repo: string;
   number: number;
@@ -81,7 +89,7 @@ export interface Facts {
   checks: Check[];
 }
 
-/** Result of the optional trial merge with the base branch. */
+/** Trial is the result of the optional trial merge with the base branch. */
 export interface Trial {
   conflicts: string[];
   /** Each command's outcome; empty when commands were not run. */
@@ -89,8 +97,10 @@ export interface Trial {
   ran: boolean;
 }
 
+/** Outcome is how one rule came out. */
 export type Outcome = "pass" | "fail" | "pending" | "unknown";
 
+/** RuleResult is one rule's level, outcome and detail. */
 export interface RuleResult {
   rule: RuleId;
   level: Level;
@@ -98,4 +108,5 @@ export interface RuleResult {
   detail: string;
 }
 
+/** Verdict is the answer to "can it merge now?". */
 export type Verdict = "ready" | "ready-with-caveats" | "waiting" | "not-ready";
