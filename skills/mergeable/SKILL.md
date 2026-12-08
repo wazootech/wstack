@@ -78,7 +78,8 @@ Lead with the verdict and the commit it applies to. Then, briefly:
 3. What was not checked, and why.
 4. A merge command pinned to the reviewed commit, using the project's merge
    method, for example
-   `gh pr merge <n> --squash --match-head-commit <sha>`.
+   `gh pr merge <n> --squash --match-head-commit <sha>`. Use the full commit
+   id from the script's `head`: GitHub rejects a short one.
 
 Offer to post the verdict as a comment. Post it only when the user says so.
 
