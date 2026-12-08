@@ -1,0 +1,4 @@
+{
+  "requiredBodyText": ["**Merging this:**", "## Not verified"],
+  "commands": ["bun install --frozen-lockfile", "bun run ci"]
+}
