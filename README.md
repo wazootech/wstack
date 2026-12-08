@@ -20,6 +20,7 @@ replaces what is already there.
 | Skill                             | What it does                                                |
 | :-------------------------------- | :---------------------------------------------------------- |
 | [consolidate](skills/consolidate) | Finds overlapping agent sessions and helps close them out   |
+| [gm](skills/gm)                   | Turns a `gn` night into a checked morning list              |
 | [gn](skills/gn)                   | Works toward your goal overnight. **Can merge and publish** |
 | [kiss](skills/kiss)               | Keeps writing short and clear                               |
 | [mergeable](skills/mergeable)     | Says whether a pull request is ready to merge, and why      |

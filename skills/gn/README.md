@@ -28,6 +28,9 @@ Invoke it the way your agent runs skills, for example:
 The grant ends when you return, or at 9:00 the next morning unless you set
 another time.
 
+The run note is a shift log in `~/.local/state/gn/`, outside version control.
+In the morning, [`gm`](../gm) turns it into a checked list of what needs you.
+
 ## Limits
 
 It merges only where your project rules or you allow it, and only after proof,
