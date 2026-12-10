@@ -15,6 +15,6 @@
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
-    "oxlint": "1.95.0"
+    "oxlint": "1.97.0"
   }
 }
