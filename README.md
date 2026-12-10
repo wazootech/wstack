@@ -17,15 +17,16 @@ replaces what is already there.
 
 ## Skills
 
-| Skill                                     | What it does                                                 |
-| :---------------------------------------- | :----------------------------------------------------------- |
-| [consolidate](skills/consolidate)         | Finds overlapping agent sessions and helps close them out    |
-| [gm](skills/gm)                           | Turns a `gn` night into a checked morning list               |
-| [gn](skills/gn)                           | Works toward your goal overnight. **Can merge and publish**  |
-| [kiss](skills/kiss)                       | Keeps writing short and clear                                |
-| [mergeable](skills/mergeable)             | Says whether a pull request is ready to merge, and why       |
-| [report-friction](skills/report-friction) | Files one precise issue about a real problem met during work |
-| [waiting-on](skills/waiting-on)           | Shows which GitHub issues and PRs are waiting on a person    |
+| Skill                                     | What it does                                                            |
+| :---------------------------------------- | :---------------------------------------------------------------------- |
+| [consolidate](skills/consolidate)         | Finds overlapping agent sessions and helps close them out               |
+| [gm](skills/gm)                           | Turns a `gn` night into a checked morning list                          |
+| [gn](skills/gn)                           | Works toward your goal overnight. **Can merge and publish**             |
+| [kiss](skills/kiss)                       | Keeps writing short and clear                                           |
+| [mergeable](skills/mergeable)             | Says whether a pull request is ready to merge, and why                  |
+| [report-friction](skills/report-friction) | Files one precise issue about a real problem met during work            |
+| [try-it-and-see](skills/try-it-and-see)   | Runs disposable experiments to answer design questions before alignment |
+| [waiting-on](skills/waiting-on)           | Shows which GitHub issues and PRs are waiting on a person               |
 
 Skills about one product stay in that product's repository.
 
