@@ -14,7 +14,7 @@
     "ci": "bun run fmt:check && bun run lint && bun run check && bun run test"
   },
   "devDependencies": {
-    "@types/node": "^22.10.0",
+    "@types/node": "^26.0.0",
     "oxlint": "1.97.0"
   }
 }
