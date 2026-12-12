@@ -152,13 +152,20 @@ Failing that, `since` is the last update.
    answered, withdrawn, or meant for someone else. Some projects assign a pull
    request to its reviewer instead of requesting a review: there, report Fix or
    Assigned on someone else's pull request as Review, despite step 6.
-4. Write **one line per item**, keeping the JSON order under three headings:
-   **Ready to merge** (any Merge move), **Waiting on the user** (any Reply or
-   Review move), and **Everything else** (Fix). Each is oldest first. Give the
-   move, link, who is waiting, since when, and one short sentence on what they
-   asked. Show the top 10 overall, then how many more there are. Drop any false positive from the output
-   and say why; if a signal rule is at fault, note it for a code fix rather than
-   working around it silently.
+4. Write **one line per item**, keeping the JSON order under four headings:
+   **Ready to merge** (any Merge move), **Waiting on the user** (any Review
+   move, or a Reply that asks something), **FYI** (a Reply whose thread hands
+   the user something and asks nothing, such as a cc, a heads-up, or a shared
+   idea), and **Everything else** (Fix). An item goes under one heading only:
+   any ask puts a Reply under Waiting on the user. Each heading is oldest
+   first. Give the move, link, who is waiting, since when, and one short
+   sentence on what they asked or passed along. Review moves on dependency-bump
+   pull requests from a bot such as Renovate or Dependabot share one line under
+   Waiting on the user, dated by the oldest, with their count. Show the top 10
+   overall, FYIs after the asks and the bot line counting as one, then how many
+   more there are. An FYI that asks nothing is not a false positive: list it.
+   Drop other false positives from the output and say why; if a signal rule is
+   at fault, note it for a code fix rather than working around it silently.
 5. Balls that have waited over a year come after the others. Give their number
    (`meta.stale`) and list them only when asked, or when nothing newer is waiting.
 6. Items whose only move is **Assigned** stay out of the list and the top 10,
