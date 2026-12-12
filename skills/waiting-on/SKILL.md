@@ -152,13 +152,17 @@ Failing that, `since` is the last update.
    answered, withdrawn, or meant for someone else. Some projects assign a pull
    request to its reviewer instead of requesting a review: there, report Fix or
    Assigned on someone else's pull request as Review, despite step 6.
-4. Write **one line per item**, keeping the JSON order under three headings:
+4. Write **one line per item**, keeping the JSON order under four headings:
    **Ready to merge** (any Merge move), **Waiting on the user** (any Reply or
-   Review move), and **Everything else** (Fix). Each is oldest first. Give the
-   move, link, who is waiting, since when, and one short sentence on what they
-   asked. Show the top 10 overall, then how many more there are. Drop any false positive from the output
-   and say why; if a signal rule is at fault, note it for a code fix rather than
-   working around it silently.
+   Review move), **FYI** (a Reply whose thread hands the user something without
+   asking anything, such as a cc, a heads-up, or a shared idea), and
+   **Everything else** (Fix). Each is oldest first. Give the move, link, who is
+   waiting, since when, and one short sentence on what they asked or passed
+   along. FYIs stay on the user's radar: list them, never drop them. Put review
+   requests on a bot's dependency updates on one line with their count. Show
+   the top 10 overall, then how many more there are. Drop any false positive
+   from the output and say why; if a signal rule is at fault, note it for a
+   code fix rather than working around it silently.
 5. Balls that have waited over a year come after the others. Give their number
    (`meta.stale`) and list them only when asked, or when nothing newer is waiting.
 6. Items whose only move is **Assigned** stay out of the list and the top 10,
