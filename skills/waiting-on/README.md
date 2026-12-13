@@ -9,10 +9,8 @@ skill by name.
 It searches everything your GitHub account can see that involves the person.
 Name an owner or `owner/repo` to narrow it, which is also faster.
 
-> [!NOTE]
-> In testing until December 11, 2026. The rules may still change. If it lists
-> something that is not waiting on you, or misses something that is, please
-> [open an issue](https://github.com/wazootech/wstack/issues).
+If it lists something that is not waiting on you, or misses something that is,
+please [open an issue](https://github.com/wazootech/wstack/issues).
 
 > [!WARNING]
 > Your agent reads comments that strangers wrote. The skill tells it to treat
