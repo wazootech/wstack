@@ -15,6 +15,10 @@ on:
       - "skills/**"
       - ".github/workflows/skills-sh-reindex.yml"
   workflow_dispatch:
+  # TEMPORARY: prove the loop on this PR with telemetry off. Remove before merge.
+  pull_request:
+    paths:
+      - ".github/workflows/skills-sh-reindex.yml"
 
 permissions:
   contents: read
@@ -37,9 +41,13 @@ jobs:
       - name: Reinstall each skill from GitHub to send install telemetry
         env:
           SKILLS_CLI_VERSION: "1.11.0"
+          # TEMPORARY: disable telemetry on pull_request test runs only. An empty
+          # value does not opt out (telemetry.ts isOptOutEnv), so main is unaffected.
+          DISABLE_TELEMETRY: ${{ github.event_name == 'pull_request' && '1' || '' }}
           SOURCE: wazootech/wstack
         run: |
           set -uo pipefail
+          echo "event=${GITHUB_EVENT_NAME} DISABLE_TELEMETRY=${DISABLE_TELEMETRY:-<unset>}"
           # Install into a throwaway project and HOME so nothing lands in the checkout.
           work="$(mktemp -d)"
           export HOME="$(mktemp -d)"
