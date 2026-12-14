@@ -1,0 +1,68 @@
+name: skills.sh reindex
+
+# Why this exists: skills.sh updates a listing from install telemetry sent by
+# "npx skills add", and has no owner-triggered refresh. wazootech/wstack's
+# listing is stuck on its first snapshot, so this reinstalls each current skill
+# with "--skill <name>", the form that refreshed a stale listing in
+# https://github.com/vercel-labs/skills/issues/2848. A refresh is not
+# guaranteed; see https://github.com/vercel-labs/skills/issues/780.
+# Each run adds about one install per skill to the public counts.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - ".github/workflows/skills-sh-reindex.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skills-sh-reindex
+  cancel-in-progress: false
+
+jobs:
+  reindex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Reinstall each skill from GitHub to send install telemetry
+        env:
+          SKILLS_CLI_VERSION: "1.11.0"
+          SOURCE: wazootech/wstack
+        run: |
+          set -uo pipefail
+          # Install into a throwaway project and HOME so nothing lands in the checkout.
+          work="$(mktemp -d)"
+          export HOME="$(mktemp -d)"
+          cd "$work"
+          git init -q
+
+          ok=0
+          failed=0
+          for dir in "$GITHUB_WORKSPACE"/skills/*/; do
+            [ -f "$dir/SKILL.md" ] || continue
+            name="$(basename "$dir")"
+            echo "::group::$name"
+            if npx --yes "skills@$SKILLS_CLI_VERSION" add "$SOURCE" --skill "$name" --agent universal --copy --yes --no-gitignore < /dev/null; then
+              ok=$((ok + 1))
+            else
+              failed=$((failed + 1))
+              echo "::warning::Install failed for $name"
+            fi
+            echo "::endgroup::"
+          done
+
+          echo "Installed $ok skill(s); $failed failed."
+          if [ "$ok" -eq 0 ]; then
+            echo "::error::No skill installed, so no install telemetry was sent."
+            exit 1
+          fi
