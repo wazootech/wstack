@@ -1,9 +1,9 @@
 ---
-name: study-a-peer
+name: peer-review
 description: Studies a competitor or peer project that reminds someone of one of ours, from its primary sources and its code, then turns the findings into a sourced comparison, ranked learnings, and a proposal for an umbrella issue in our repository. Use when given a link to another project's post, announcement, docs or repository and asked why it resembles ours, how the two compare, or what we could learn from it.
 ---
 
-# Study a peer
+# Peer review
 
 Someone shares a link to another project and asks why it reminds them of one of
 ours. Answer from primary sources, go as deep as the code, and end with

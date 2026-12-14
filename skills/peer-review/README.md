@@ -1,4 +1,4 @@
-# study-a-peer
+# peer-review
 
 Why does that project remind us of ours? Study it properly.
 
