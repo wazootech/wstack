@@ -23,9 +23,9 @@ Never replace or delete an existing file or setting without asking.
 ## 1. Read the standards and the target
 
 The standards are the project's `AGENTS.md`, the documents it links, and what
-the user says. Take from them the owner, visibility, license, merge rules and
-**reference repository**. Ask for what they do not say. Never guess a
-reference repository.
+the user says. Take from them the owner, visibility, license and its copyright
+holder, merge rules and **reference repository**. Ask for what they do not say.
+Never guess a reference repository.
 
 ```sh
 gh repo view <owner/repo> --json isEmpty,visibility,defaultBranchRef,viewerPermission
@@ -34,15 +34,19 @@ gh pr list -R <owner/repo> --head new-repo-setup --state all --json number,state
 
 - No repository: after approval, `gh repo create <owner/repo> --public` or
   `--private`. Add no `--add-readme`, license or template.
+- Empty repository: `gh repo clone <owner/repo>` and use `main` as the default
+  branch unless the standards name another.
 - Code, but no `new-repo-setup` pull request: stop. This skill is for new
   repositories.
 - Setup pull request open: continue on its branch.
-- Setup pull request merged: add no files. Report missing ones, then go to
-  steps 2 and 5.
+- Setup pull request merged: add no files. Report any that are gone from the
+  default branch, comparing with `README.md` and the pull request's files
+  (`gh pr view <number> -R <owner/repo> --json files`). Then go to steps 2 and 5.
 
 ## 2. Turn on secret scanning
 
-Do this before the first push. Read, enable only what is off, and read again:
+Do this before the first push. Read, run only the command for what is off, and
+read again:
 
 ```sh
 gh api repos/<owner/repo> --jq .security_and_analysis
@@ -72,9 +76,13 @@ from the standard:
   format and package manager settings, `.gitattributes`, `.gitignore` and the
   dependency update configuration.
 
-Adapt the copies: names, paths, owners and file-length exceptions. Drop what
-points at the reference repository or its organization's private presets,
-unless the standards ask for it.
+Copy no other tool's configuration unless the standards ask for it.
+
+Adapt the copies: names, paths, owners and file-length exceptions. Rewrite
+scripts that name the reference's files. Rename jobs whose names fit only the
+reference or do not say what they check, before you require them. Drop what
+points at the reference repository, and shared presets that are private or turn
+on auto-merge (read each one), unless the standards ask for them.
 
 Every action in a workflow needs a full commit SHA with a version comment.
 Keep the reference's pins. Resolve a missing one:
@@ -90,7 +98,8 @@ Write these yourself, short:
 - `LICENSE` for a public repository: the one the standards name
   (`gh api licenses/<key> --jq .body`, then fill in the year and holder).
 - `.github/CODEOWNERS`: an owner with write access.
-- One small source file and its test, so every gate has something to check.
+- One small source file and its test, so every gate has something to check. Use
+  the test framework the reference's tests use.
 
 ## 4. Run, scan, open the pull request
 
@@ -98,7 +107,8 @@ Write these yourself, short:
    the base of the pull request.
 1. Put everything else on a `new-repo-setup` branch.
 1. Run `bun install` and commit `bun.lock`. Run the formatter, then every
-   command the CI workflow runs. Fix failures now.
+   command and inline script in each copied workflow, except installing and
+   running the secret scanner (next step). Fix failures now.
 1. Before **each** push, scan the commits with gitleaks, using the version the
    secret scan workflow pins. Check a downloaded binary against the release's
    checksums.
@@ -111,6 +121,8 @@ Write these yourself, short:
 
 1. Push the default branch, then the setup branch.
 1. `gh pr create`, stating the reference repository and commit copied from.
+   Fill in the pull request template the standards or the repository give;
+   `--body` skips it.
 1. `gh pr checks <number> --watch`. Fix failures in the branch and push again.
 
 ## 5. Require the checks
@@ -177,8 +189,11 @@ Verify each setting from GitHub, not from the command that set it:
 gh api repos/<owner/repo> --jq .security_and_analysis
 gh api repos/<owner/repo>/rules/branches/<branch>
 gh pr checks <number> --required
-gh api repos/<owner/repo>/codeowners/errors --jq .errors
+gh api 'repos/<owner/repo>/codeowners/errors?ref=<ref>' --jq .errors
 ```
+
+`<ref>` is `new-repo-setup` while the pull request is open, and the default
+branch after.
 
 Report:
 
@@ -188,7 +203,19 @@ Report:
 - what needs the user, such as installing the dependency update app. A
   configuration file alone updates nothing.
 
-Merge the pull request only if the project's rules or the user allow it.
+## 7. Merge and check
+
+Merge the pull request only if the project's rules or the user allow it, with
+the method they name (otherwise squash). Then watch the default branch's runs
+on the merge commit and read CODEOWNERS errors again:
+
+```sh
+gh pr view <number> -R <owner/repo> --json mergeCommit
+gh run list -R <owner/repo> --commit <merge sha>
+gh run watch <run id> -R <owner/repo> --exit-status
+```
+
+Fix failures in a new pull request and report them.
 
 On a second run with nothing to do, say "no changes" and write nothing: no
 commit, push, pull request or settings call.
