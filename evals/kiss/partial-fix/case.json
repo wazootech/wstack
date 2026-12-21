@@ -1,0 +1,14 @@
+{
+  "hard": true,
+  "maxWords": 85,
+  "maxSentenceWords": 25,
+  "mustInclude": ["2.8.1", "#482", "--no-preview"],
+  "checklist": [
+    "It says 2.8.1 should fix the large-file crash, without promising it.",
+    "It says the fix was tested only on 64-bit machines.",
+    "It says 2.8.1 does not fix the slowness.",
+    "It gives the preview as the likely, not confirmed, cause of the slowness.",
+    "It says 32-bit machines may still crash and gives --no-preview as the workaround, noting that it turns the preview off.",
+    "It asks the reporter to try 2.8.1 and say whether the crash is gone."
+  ]
+}

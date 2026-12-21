@@ -1,0 +1,14 @@
+{
+  "hard": true,
+  "maxWords": 90,
+  "maxSentenceWords": 25,
+  "mustInclude": ["30", "90", "7 years", "Sam"],
+  "checklist": [
+    "It says application log retention drops from 90 to 30 days.",
+    "It says billing audit logs are excluded and must be kept for 7 years.",
+    "It says why: the storage bill roughly doubled since the summer.",
+    "It says Sam will probably make the change next week, and keeps both the uncertainty and the dependency on the migration.",
+    "It asks people to export older logs they still need before the change.",
+    "It says deleted logs cannot be restored."
+  ]
+}

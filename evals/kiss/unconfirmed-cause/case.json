@@ -1,0 +1,14 @@
+{
+  "hard": true,
+  "maxWords": 100,
+  "maxSentenceWords": 25,
+  "mustInclude": ["3", "50"],
+  "checklist": [
+    "It gives the server not being ready as a suspected cause, not a confirmed one.",
+    "It says the failure was reproduced only with added background load, and not without it.",
+    "It says the CI machines were not checked, so the link to CI is a guess.",
+    "It says the test passed 50 times in a row under load with the health check wait.",
+    "It says that clean run is weak evidence because the failure was already rare.",
+    "It suggests merging the wait and keeping the issue open for two more weeks."
+  ]
+}
