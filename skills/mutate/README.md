@@ -22,4 +22,6 @@ afterwards. It doesn't edit your tests or CI unless you ask.
 - For the line-range script: [Node.js](https://nodejs.org) 22.18 or newer, or
   [Bun](https://bun.sh).
 
+A surviving break is evidence for a [`mergeable`](../mergeable) verdict.
+
 [Skill](SKILL.md)

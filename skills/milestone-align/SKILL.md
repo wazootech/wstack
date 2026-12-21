@@ -118,4 +118,5 @@ gh api --paginate $R/issues/<task-number>/dependencies/blocked_by
 ```
 
 Report the milestone and parent links, the tasks with no blocker, and any
-difference from the plan. Then stop.
+difference from the plan. Then stop. The work itself is
+[milestone-run](../milestone-run/SKILL.md).

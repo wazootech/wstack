@@ -7,7 +7,7 @@ description: Works through a planned GitHub milestone one issue at a time, in th
 
 Goal: each issue the milestone can unblock has a pull request that passes its
 checks, or the user has a clear question to answer. This skill does not plan the
-milestone.
+milestone; [milestone-align](../milestone-align/SKILL.md) does.
 
 Invoking it covers branches, commits, pushes and pull requests for the
 milestone's issues. It does not cover merging. Project rules still apply.
