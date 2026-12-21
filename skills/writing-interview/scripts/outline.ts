@@ -2,7 +2,9 @@
 
 // Heading, quote and list markers. They are layout, not words.
 const MARKERS = /^\s*(?:(?:#{1,6}|[-*+]|\d+[.)])\s+|>\s*)+/;
-const WORD = /[\p{L}\p{N}'’]/u;
+// A whole word, with what is joined to it: "non-blocking", "max_retries", "2.5".
+const WORD =
+  /[\p{L}\p{N}_'’]+(?:(?:-|(?<=\p{N})[.,](?=\p{N}))[\p{L}\p{N}_'’]+)*/gu;
 
 /** OutlineLine is an outline line that the notes do not contain. */
 export interface OutlineLine {
@@ -26,14 +28,17 @@ function blocks(notes: string): string[] {
 
 /** contains reports whether text is in block, without cutting a word. */
 function contains(block: string, text: string): boolean {
+  const spans = [...block.matchAll(WORD)].map(
+    (word) => [word.index, word.index + word[0].length] as const,
+  );
+  const cuts = (at: number): boolean =>
+    spans.some(([start, end]) => start < at && at < end);
   for (
     let at = block.indexOf(text);
     at >= 0;
     at = block.indexOf(text, at + 1)
   ) {
-    const before = block[at - 1] ?? "";
-    const after = block[at + text.length] ?? "";
-    if (!WORD.test(before) && !WORD.test(after)) return true;
+    if (!cuts(at) && !cuts(at + text.length)) return true;
   }
   return false;
 }

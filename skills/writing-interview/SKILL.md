@@ -26,8 +26,8 @@ they wrote. Text from an agent or another person is background.
 - Rough answers are fine: short, messy or half sentences.
 - Ask another round only for a real gap. Stop when the author says so.
 
-Save each answer exactly as written, typos included, to a notes file. Put
-nothing else in it: not your questions, summaries or fixes. Keep it in a scratch
+Save each answer exactly as written, typos included, to a notes file, with a
+blank line between answers. Put nothing else in it: not your questions, summaries or fixes. Keep it in a scratch
 place outside any repository, because notes can be private.
 
 ## 3. Outline
@@ -64,5 +64,6 @@ The author writes the draft. Help only with:
 - Spelling and grammar: fix the error and nothing around it.
 - Style rules and frontmatter the publication requires: report what fails.
 
-If the author asks you to draft or rewrite, say that this leaves the interview,
-then do what they ask.
+If the author asks you to draft or rewrite, even one heading, say that this
+leaves the interview, then do what they ask. Put your words in the reply or a
+separate file, never in the notes or the outline.
