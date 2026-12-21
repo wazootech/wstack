@@ -1,24 +1,61 @@
 {
-  "score": 0.967,
-  "runs": [0.933, 1, 0.967],
+  "score": 0.886,
+  "runs": [0.914, 0.87, 0.873],
+  "groups": {
+    "standard": 0.943,
+    "hard": 0.799
+  },
   "parts": {
-    "length": 0.833,
-    "sentences": 1,
+    "length": 0.467,
+    "sentences": 0.98,
     "phrases": 1,
     "include": 1,
-    "checklist": 1
+    "checklist": 0.981
   },
-  "wordRatio": 0.432,
+  "wordRatio": 0.459,
   "cases": {
     "bug-report": 1,
-    "decision-request": 0.867,
+    "buried-deadline": 0.741,
+    "buried-exception": 0.789,
+    "decision-request": 0.793,
+    "partial-fix": 0.867,
     "pr-description": 1,
     "review-comment": 1,
     "setup-steps": 1,
-    "status-update": 0.933
+    "status-update": 0.867,
+    "unconfirmed-cause": 0.8
+  },
+  "failed": {
+    "bug-report": {},
+    "buried-deadline": {
+      "word budget": 3,
+      "checklist: It says the nightly export still uses an old access key that is turned off on 14 March.": 1,
+      "checklist: It leaves out the dashboard theme, the saved queries and the snacks.": 3,
+      "sentence limit": 2
+    },
+    "buried-exception": {
+      "word budget": 3,
+      "sentence limit": 1
+    },
+    "decision-request": {
+      "word budget": 3,
+      "sentence limit": 1
+    },
+    "partial-fix": {
+      "word budget": 2
+    },
+    "pr-description": {},
+    "review-comment": {},
+    "setup-steps": {},
+    "status-update": {
+      "word budget": 2
+    },
+    "unconfirmed-cause": {
+      "word budget": 3
+    }
   },
   "skillHash": "d19bf318abc2",
-  "casesHash": "4aa32a9c80a2",
+  "casesHash": "6443821a0a39",
   "agent": "claude sonnet",
   "judge": "claude sonnet"
 }

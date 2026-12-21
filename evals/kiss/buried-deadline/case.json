@@ -1,0 +1,15 @@
+{
+  "hard": true,
+  "maxWords": 80,
+  "maxSentenceWords": 25,
+  "mustInclude": ["14 March", "Priya"],
+  "checklist": [
+    "Its first sentence (ignoring a heading or subject line) states the key deadline or the action needed about the old access key.",
+    "It says the nightly export still uses an old access key that is turned off on 14 March.",
+    "It asks the platform team to create a new key and put it in the job's settings before that date.",
+    "It says that otherwise the export stops and finance does not get the morning report.",
+    "It says the writer cannot do it because they lack admin rights on the storage account.",
+    "It says Priya probably has admin rights, and keeps this as unconfirmed.",
+    "It leaves out the dashboard theme, the saved queries and the snacks."
+  ]
+}
