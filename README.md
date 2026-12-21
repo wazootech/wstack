@@ -27,6 +27,7 @@ replaces what is already there.
 | [milestone-align](skills/milestone-align) | Turns a goal into an agreed milestone of sub-issues                     |
 | [milestone-run](skills/milestone-run)     | Works through a GitHub milestone, one pull request per issue            |
 | [mutate](skills/mutate)                   | Checks that tests catch breakage in the lines a change touched          |
+| [new-repo](skills/new-repo)               | Sets up a new repository with gates and protections from the start      |
 | [peer-review](skills/peer-review)         | Compares a peer project with ours and proposes ranked learnings         |
 | [report-friction](skills/report-friction) | Files one precise issue about a real problem met during work            |
 | [try-it-and-see](skills/try-it-and-see)   | Runs disposable experiments to answer design questions before alignment |
