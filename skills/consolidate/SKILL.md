@@ -11,7 +11,9 @@ coordinate. The user closes sessions; never close one or kill its processes.
 ## 1. Survey (read-only)
 
 - List the live sessions with your agent's session list (Claude Code:
-  `ListAgents`). Count yourself too. If you cannot list them, ask the user.
+  `ListAgents`). Count yourself too. If you cannot list them, ask the user for
+  the list and wait, before grouping anything: saved histories also hold
+  sessions that have ended.
 - A session inventory tool, if one is installed, can add folder, status, pull
   requests, and recent text. It may also list sessions that are no longer live,
   so match on name or id.
