@@ -24,6 +24,7 @@ replaces what is already there.
 | [gn](skills/gn)                           | Works toward your goal overnight. **Can merge and publish**             |
 | [kiss](skills/kiss)                       | Keeps writing short and clear                                           |
 | [mergeable](skills/mergeable)             | Says whether a pull request is ready to merge, and why                  |
+| [new-repo](skills/new-repo)               | Sets up a new repository with gates and protections from the start      |
 | [peer-review](skills/peer-review)         | Compares a peer project with ours and proposes ranked learnings         |
 | [report-friction](skills/report-friction) | Files one precise issue about a real problem met during work            |
 | [try-it-and-see](skills/try-it-and-see)   | Runs disposable experiments to answer design questions before alignment |
