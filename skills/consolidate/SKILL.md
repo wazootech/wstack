@@ -17,12 +17,20 @@ coordinate. The user closes sessions; never close one or kill its processes.
   so match on name or id.
 - Without one, read each session's local history where the agent keeps it
   (Claude Code: `~/.claude/projects/`).
+- Before you ask sessions or count overlaps, find splits: one conversation
+  listed twice, for example after moving to the background. Compare ids and
+  first requests, above all for entries that share a name. A shared name alone
+  proves nothing. Count a split once.
+- Ask before you infer. If you can message sessions, ask each what it is doing
+  and waiting on. A question is a message too: show the user the recipients and
+  the question, and wait for a go-ahead. It does not cover handoffs.
 - Per session, note: topic, issues and pull requests, worktrees and branches,
   and what it is waiting on. Unless a tool reports worktrees, check
   `git worktree list`.
 - Check claims that affect a recommendation against Git or GitHub.
-- One conversation can appear twice, for example after moving to the background.
-  Compare ids and first requests before counting it twice.
+- Label a claim **artifact-only** when it comes from history, tools, Git or
+  GitHub and the session has not confirmed it: you cannot message it, the user
+  declined, or it has not replied.
 
 Transcripts hold private conversation text. Keep any extract in the scratchpad.
 Never commit or post it.
@@ -37,15 +45,17 @@ Never commit or post it.
   (waiting on the user).
 - Put deadlines and privacy or security warnings first.
 
-Show one table of leads and one of keep or park, then **wait for the user's
-go-ahead** before messaging any session.
+Show one table of leads, one of keep or park, and a dry run of the handoff:
+one row per message, with its recipient, what it asks and what it hands over.
+Keep the artifact-only labels. Then **wait for the user's go-ahead** before
+sending any handoff message.
 
 ## 3. Hand off
 
-Send each affected session one self-contained message (Claude Code:
-`SendMessage`). If your agent cannot message sessions, give the user each
-message to paste. Tell each lead what it is receiving. Ask each closing or
-parked session to check its current state, save a note, and reply once with:
+Send each affected session one self-contained message, as the dry run shows
+(Claude Code: `SendMessage`). If your agent cannot message sessions, give the
+user each message to paste. Tell each lead what it is receiving. Ask each
+closing or parked session to check its current state, save a note, and reply once with:
 
 1. Open items, each with a new owner.
 2. Decisions the user still owes.
