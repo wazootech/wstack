@@ -22,4 +22,7 @@ Version 1 is for new or nearly empty repositories, with Bun and TypeScript.
 - A public repository on GitHub's free plan, for secret scanning and branch
   rules.
 
+To narrow the new repository to one way for each thing, follow with
+[`one-way`](../one-way).
+
 [Skill](SKILL.md)
