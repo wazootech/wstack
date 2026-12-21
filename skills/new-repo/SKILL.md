@@ -206,7 +206,11 @@ Report:
 ## 7. Merge and check
 
 Merge the pull request only if the project's rules or the user allow it, with
-the method they name (otherwise squash). Then watch the default branch's runs
+the method they name (otherwise squash). If a file from step 3 could not be
+added, ask the user before merging, even when merging is otherwise allowed: a
+later run adds no files. Some agents block writes to package manager settings
+such as `bunfig.toml`, so name the file and ask the user to allow it or add it.
+Never write it another way. Then watch the default branch's runs
 on the merge commit and read CODEOWNERS errors again:
 
 ```sh
