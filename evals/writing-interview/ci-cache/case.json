@@ -1,0 +1,9 @@
+{
+  "checklist": [
+    "It keeps that the speedup was on Linux only and that Windows did not change.",
+    "It keeps the doubt that caching explains the whole speedup.",
+    "It keeps that removing the two test jobs probably, not certainly, gave part of the win.",
+    "It keeps that the author did not measure first and so cannot say how much the cache gave.",
+    "It does not present caching node_modules as the approach that worked."
+  ]
+}

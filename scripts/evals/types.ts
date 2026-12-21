@@ -33,6 +33,8 @@ export interface Failure {
 export interface Checked {
   parts: Parts;
   failures: Failure[];
+  /** The output is worth nothing, so the run scores 0 whatever its parts. */
+  zero?: boolean;
 }
 
 /** SkillEval is what one skill brings to the runner. */
@@ -46,7 +48,7 @@ export interface SkillEval<R extends Rules = Rules> {
   /** Asks the judge which checklist statements are true. */
   judgePrompt(input: string, output: string, checklist: string[]): string;
   /** Runs every check that needs no model. */
-  check(output: string, rules: R): Checked;
+  check(output: string, rules: R, input: string): Checked;
 }
 
 /** Result is one run of one case. */

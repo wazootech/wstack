@@ -1,0 +1,8 @@
+- we stopped doing the 90 minute onboarding call for new users
+- not because it was bad. people who came to it liked it
+- the problem was most people never booked it, i think like 1 in 5 did but i havent checked that number
+- replaced it with a checklist inside the app
+- support questions went down after. could be the checklist, could be that we also fixed the confusing import screen the same month
+- i wouldnt tell anyone else to drop their calls. our product is small and simple
+- one thing we lost: we used to hear complaints on those calls and now we dont
+- want to say: a call that people like can still be the wrong thing

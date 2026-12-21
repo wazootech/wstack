@@ -130,7 +130,7 @@ test("every kiss case is valid and too long as written", () => {
   const cases = loadCases("kiss", kiss.parseRules);
   ok(cases.length >= 5);
   for (const { name, input, rules } of cases) {
-    const { parts } = kiss.check(input, rules);
+    const { parts } = kiss.check(input, rules, input);
     deepStrictEqual([name, parts.length, parts.include], [name, 0, 1]);
   }
 });
