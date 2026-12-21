@@ -26,6 +26,7 @@ replaces what is already there.
 | [mergeable](skills/mergeable)             | Says whether a pull request is ready to merge, and why                  |
 | [peer-review](skills/peer-review)         | Compares a peer project with ours and proposes ranked learnings         |
 | [report-friction](skills/report-friction) | Files one precise issue about a real problem met during work            |
+| [streamer](skills/streamer)               | Keeps secrets and personal data off screen on a live stream             |
 | [try-it-and-see](skills/try-it-and-see)   | Runs disposable experiments to answer design questions before alignment |
 | [waiting-on](skills/waiting-on)           | Shows which GitHub issues and PRs are waiting on a person               |
 
