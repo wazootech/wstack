@@ -26,6 +26,7 @@ replaces what is already there.
 | [mergeable](skills/mergeable)             | Says whether a pull request is ready to merge, and why                  |
 | [milestone-align](skills/milestone-align) | Turns a goal into an agreed milestone of sub-issues                     |
 | [milestone-run](skills/milestone-run)     | Works through a GitHub milestone, one pull request per issue            |
+| [mutate](skills/mutate)                   | Checks that tests catch breakage in the lines a change touched          |
 | [peer-review](skills/peer-review)         | Compares a peer project with ours and proposes ranked learnings         |
 | [report-friction](skills/report-friction) | Files one precise issue about a real problem met during work            |
 | [try-it-and-see](skills/try-it-and-see)   | Runs disposable experiments to answer design questions before alignment |
