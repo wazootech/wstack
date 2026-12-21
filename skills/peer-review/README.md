@@ -8,7 +8,8 @@ The agent reads the primary sources (the post and its thread, the announcement,
 the site and the docs), finds our counterpart repository, and writes a
 first-pass comparison. It then clones the peer's code read-only, compares the
 two dimension by dimension with file links, and ranks the learnings by value,
-with a list of what we should keep doing differently. It ends with a draft
+with a list of what we should keep doing differently. Each learning starts from
+what our project needs and names the assumption behind it. It ends with a draft
 umbrella issue for our repository, opened only after you approve it.
 
 Ask your agent to "study this project and compare it with ours", or invoke the

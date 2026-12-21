@@ -46,6 +46,10 @@ Stop here if a first-pass comparison is all that was asked for.
 - Find the peer project's source. Clone it read-only into a scratch directory,
   and record the commit you studied. Never push to it, open issues or pull
   requests on it, or comment on it.
+- If the peer's source is not public, you may study a public upstream or the
+  closest open implementation it builds on. Say so in the report, and mark
+  claims about the closed peer that rest on that code as unverified. The same
+  read-only rules apply.
 - Read its design docs and the code behind each claim.
 - Build a dimension-by-dimension table: stack, agent loop, memory,
   verification and audit, permissions, evals, scheduling, clients,
@@ -55,9 +59,16 @@ Stop here if a first-pass comparison is all that was asked for.
 
 ## 6. Extract learnings
 
-- List itemized learnings, ranked by value to our project. Give each one a
-  one- or two-line rationale, a link to the peer's source file, and the file in
-  our repository it would touch.
+- List itemized learnings, ranked by value to our project. Start each one with
+  what our project needs, without naming the peer's solution.
+- Give each one a one- or two-line rationale, a link to the peer's source file,
+  and the file in our repository it would touch.
+- Name the assumption behind each one, and say whether you checked it in the
+  code.
+- Prefer the smallest change that meets the need.
+- "The peer does it" is not enough. Question a learning with no other support,
+  and move one that doesn't fit us to the differentiators.
+- For each top learning, name a cheap check that could show it doesn't help.
 - Link related existing issues in our repository instead of repeating them.
 - Add a "keep as differentiators" list: what our project does differently and
   should not copy.
