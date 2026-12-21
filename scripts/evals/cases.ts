@@ -3,36 +3,19 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { EvalCase, Rules } from "./types.ts";
+import type { EvalCase, ParseRules, Rules } from "./types.ts";
 
 /** ROOT is the repository's top folder. */
 export const ROOT: string = join(import.meta.dirname, "..", "..");
-
-const isStrings = (value: unknown): value is string[] =>
-  Array.isArray(value) && value.every((item) => typeof item === "string");
-
-/** parseRules reads a case.json and fails on a missing or mistyped field. */
-export function parseRules(json: string, where: string): Rules {
-  const rules = JSON.parse(json) as Partial<Rules>;
-  if (
-    !(Number(rules.maxWords) > 0) ||
-    !(Number(rules.maxSentenceWords) > 0) ||
-    !isStrings(rules.mustInclude) ||
-    !isStrings(rules.checklist) ||
-    rules.checklist.length === 0
-  ) {
-    throw new Error(
-      `${where}: needs maxWords, maxSentenceWords, mustInclude and a checklist`,
-    );
-  }
-  return rules as Rules;
-}
 
 const read = (path: string): string =>
   readFileSync(path, "utf8").replaceAll("\r\n", "\n");
 
 /** loadCases reads every case folder of `skill`, in name order. */
-export function loadCases(skill: string): EvalCase[] {
+export function loadCases<R extends Rules>(
+  skill: string,
+  parseRules: ParseRules<R>,
+): EvalCase<R>[] {
   const folder = join(ROOT, "evals", skill);
   return readdirSync(folder, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
@@ -40,11 +23,11 @@ export function loadCases(skill: string): EvalCase[] {
     .sort()
     .map((name) => {
       const path = join(folder, name, "case.json");
-      return {
-        name,
-        input: read(join(folder, name, "input.md")),
-        rules: parseRules(read(path), path),
-      };
+      const rules = parseRules(read(path), path);
+      if (rules.hard !== undefined && typeof rules.hard !== "boolean") {
+        throw new Error(`${path}: hard must be true or false`);
+      }
+      return { name, input: read(join(folder, name, "input.md")), rules };
     });
 }
 

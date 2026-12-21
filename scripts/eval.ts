@@ -5,6 +5,7 @@ import { parseArgs } from "node:util";
 import { claude, type Agent } from "./evals/agent.ts";
 import { hash, loadCases, ROOT, skillText } from "./evals/cases.ts";
 import { runAll } from "./evals/run.ts";
+import { skillEval } from "./evals/skills.ts";
 import { summarize } from "./evals/summary.ts";
 import type { Saved } from "./evals/types.ts";
 
@@ -12,6 +13,7 @@ const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     ref: { type: "string" },
+    baseline: { type: "boolean", default: false },
     runs: { type: "string", default: "3" },
     case: { type: "string" },
     model: { type: "string", default: "sonnet" },
@@ -24,9 +26,15 @@ const { values, positionals } = parseArgs({
 const [skill] = positionals;
 const runs = Number(values.runs);
 if (!skill || !Number.isInteger(runs) || runs < 1) {
-  throw new Error("usage: bun run eval <skill> [--runs n] [--ref git-ref]");
+  throw new Error(
+    "usage: bun run eval <skill> [--runs n] [--ref git-ref | --baseline]",
+  );
 }
-const cases = loadCases(skill).filter(
+if (values.baseline && (values.save || values.ref !== undefined)) {
+  throw new Error("--baseline cannot be combined with --save or --ref");
+}
+const evaluation = skillEval(skill);
+const cases = loadCases(skill, evaluation.parseRules).filter(
   (c) => values.case === undefined || c.name === values.case,
 );
 if (cases.length === 0) throw new Error("no case to run");
@@ -36,13 +44,16 @@ if (values.save && (values.ref !== undefined || values.case !== undefined)) {
 
 const agent = values.agent ?? claude(values.model);
 const judge = values.judge ?? claude(values.model);
-const text = skillText(skill, values.ref);
-const results = await runAll({ skill: text, agent, judge }, cases, runs);
+const instructions = values.baseline
+  ? evaluation.baseline
+  : skillText(skill, values.ref);
+const setup = { evaluation, instructions, agent, judge };
+const results = await runAll(setup, cases, runs);
 const label = (command: Agent): string =>
   typeof command === "string" ? command : `claude ${values.model}`;
 const saved: Saved = {
   ...summarize(results, cases),
-  skillHash: hash(text),
+  skillHash: hash(instructions),
   casesHash: hash(cases),
   agent: label(agent),
   judge: label(judge),
@@ -59,9 +70,10 @@ if (existsSync(path)) {
     old.casesHash === saved.casesHash &&
     old.agent === saved.agent &&
     old.judge === saved.judge;
+  const run = values.baseline ? "baseline run" : "run";
   console.log(
     same
-      ? `Committed score ${old.score}, this run ${saved.score}`
+      ? `Committed score ${old.score}, this ${run} ${saved.score}`
       : "The committed score used other cases or models; do not compare.",
   );
 }

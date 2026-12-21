@@ -1,31 +1,52 @@
 // Shared shapes of the skill evals.
 
-/** Rules is a case's case.json: what a good output must satisfy. */
+/** Rules is what every case.json holds, whatever the skill. */
 export interface Rules {
-  /** The most words the output may have. */
-  maxWords: number;
-  /** 20 for instructions, 25 for descriptions. */
-  maxSentenceWords: number;
-  /** Text that must appear unchanged: commands, links, numbers. */
-  mustInclude: string[];
   /** Statements a model judges as true or false of the output. */
   checklist: string[];
+  /** Puts the case in the `hard` group, which is also scored on its own. */
+  hard?: boolean;
 }
 
 /** EvalCase is one folder under evals/<skill>/. */
-export interface EvalCase {
+export interface EvalCase<R extends Rules = Rules> {
   name: string;
   input: string;
-  rules: Rules;
+  rules: R;
 }
 
+/** ParseRules reads the case.json at `where`. */
+export type ParseRules<R extends Rules> = (json: string, where: string) => R;
+
 /** Parts are a run's scores from 0 to 1, one per kind of check. */
-export interface Parts {
-  length: number;
-  sentences: number;
-  phrases: number;
-  include: number;
-  checklist: number;
+export type Parts = Record<string, number>;
+
+/** Failure is one check that a run failed. */
+export interface Failure {
+  /** The check's name, the same in every run. */
+  check: string;
+  /** What happened this time, for a person to read. */
+  detail: string;
+}
+
+/** Checked is what a skill's script checks found in one output. */
+export interface Checked {
+  parts: Parts;
+  failures: Failure[];
+}
+
+/** SkillEval is what one skill brings to the runner. */
+export interface SkillEval<R extends Rules = Rules> {
+  /** The instruction `--baseline` puts in place of SKILL.md. */
+  baseline: string;
+  /** Reads a case.json and fails on a missing or mistyped field. */
+  parseRules(json: string, where: string): R;
+  /** Asks the agent under test to do the skill's task on `input`. */
+  writePrompt(instructions: string, input: string): string;
+  /** Asks the judge which checklist statements are true. */
+  judgePrompt(input: string, output: string, checklist: string[]): string;
+  /** Runs every check that needs no model. */
+  check(output: string, rules: R): Checked;
 }
 
 /** Result is one run of one case. */
@@ -36,19 +57,22 @@ export interface Result {
   score: number;
   words: number;
   output: string;
-  /** What failed, for a person to read. */
-  failures: string[];
+  failures: Failure[];
 }
 
 /** Summary is what an eval run says about a skill. */
 export interface Summary {
   score: number;
-  /** The skill's score in each run, which shows how much results move. */
+  /** The score in each run, which shows how much results move. */
   runs: number[];
+  /** The score of the `hard` cases and of the others, if there are any. */
+  groups: { standard?: number; hard?: number };
   parts: Parts;
   /** Output words as a share of input words. */
   wordRatio: number;
   cases: Record<string, number>;
+  /** Per case, how many runs failed each check. An unlisted check passed. */
+  failed: Record<string, Record<string, number>>;
 }
 
 /**
@@ -56,6 +80,7 @@ export interface Summary {
  * evals/<skill>/score.json, so two scores can be compared.
  */
 export interface Saved extends Summary {
+  /** The fingerprint of SKILL.md, or of the baseline instruction. */
   skillHash: string;
   casesHash: string;
   agent: string;
