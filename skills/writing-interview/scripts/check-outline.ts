@@ -16,6 +16,8 @@ for (const line of missing) {
     `${outlinePath}:${line.number}: not in the notes: ${line.text}`,
   );
 }
-if (outline.trim() === "") console.error(`${outlinePath}: empty outline`);
-if (missing.length > 0 || outline.trim() === "") process.exit(1);
+// Markers alone are not an outline.
+const empty = !/[\p{L}\p{N}]/u.test(outline);
+if (empty) console.error(`${outlinePath}: empty outline`);
+if (missing.length > 0 || empty) process.exit(1);
 console.log("Every outline line is in the notes.");

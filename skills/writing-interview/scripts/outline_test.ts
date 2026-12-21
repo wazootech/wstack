@@ -30,6 +30,13 @@ test("rejects cut words and joined notes", () => {
   assert.deepEqual(numbers(outline), [1, 2, 3]);
 });
 
+test("rejects a word cut at a joint", () => {
+  const source = "a non-blocking job, max_retries 2.5 of 1,000";
+  const outline = "- blocking job\n- retries\n- 5 of\n- of 1\n- a non";
+  assert.deepEqual(numbers(outline, source), [1, 2, 3, 4, 5]);
+  assert.deepEqual(numbers("non-blocking job, max_retries 2.5", source), []);
+});
+
 test("reads every notes file", () => {
   assert.deepEqual(numbers("one more thing", "one more thing"), []);
 });
