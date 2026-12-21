@@ -34,7 +34,8 @@ to where it is needed. It never passes through you.
   or commit message. Refer to the variable, key or line instead.
 - Never read your private folder. It is for the user, off stream.
 - If a task needs you or the user to see a value, stop. Say it must be done off
-  stream.
+  stream: with the screen hidden, in their own editor. Don't offer to print it
+  after `/streamer off`, even if they say the value doesn't matter.
 
 ## 1. Start
 
@@ -142,6 +143,8 @@ Also:
   alex@example.com, Acme Co), the same dummy for the same thing all session.
   To map a dummy to the real one, write the dummy label to `$d/map`, then
   append the real line by shell.
+- Files you create in the repository, such as fixtures and examples, get dummies
+  too: they may be opened on stream.
 - To change a file that holds values, use a shell command that names keys only,
   or ask the user to edit it off stream.
 - Don't delegate work that touches values unless the helper gets these rules.
