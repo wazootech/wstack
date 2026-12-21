@@ -46,8 +46,9 @@ Search the exact error text, flag or command too. Avoid words like "open" or
 problem, follow its trail to the real owner.
 
 - Already covered, and you have new evidence, such as a new version, a
-  reproduction, or a timestamped occurrence: add one comment with it, under
-  the same draft rule as step 5. "Same here" is not evidence.
+  reproduction, or the exact command and error: add one comment with it, under
+  the same checks as step 4 and draft rule as step 5. "Same here" is not
+  evidence, even with a date.
 - Already covered, nothing new: link the existing issue to the user, and stop.
 
 ## 4. Write it
@@ -56,7 +57,8 @@ problem, follow its trail to the real owner.
 - **How to reproduce it**: commands, versions, and the error. Keep shapes,
   counts and versions; drop the user's data.
 - **Version**: yours, and whether the latest release or default branch still
-  has the problem. Check that before filing.
+  has the problem. Check that before filing, at the registry or releases page,
+  not a local cache. If you could not check, say so.
 - **Root cause**, only if you verified it, for example by reading the current
   source.
 - **Recommended fix**: one concrete change, and the artifact it changes.

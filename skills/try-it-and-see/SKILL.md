@@ -43,6 +43,9 @@ Prefer reading docs or code over writing code, and a small script over a module.
 - Before you start, choose a time box for each experiment, such as 30 minutes
   or one hour. When it ends, stop and report what you have, even if the answer
   is partial.
+- Bound each run in the code itself: cap loops, output size and running time,
+  so a bug cannot fill the disk or run on. Afterwards, stop every process the
+  experiment started and delete large output.
 - Do not let experiment code drift into the real implementation. Production
   code starts fresh, after sign-off.
 
