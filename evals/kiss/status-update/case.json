@@ -1,0 +1,14 @@
+{
+  "maxWords": 120,
+  "maxSentenceWords": 25,
+  "mustInclude": ["skills.sh", "npx skills add", "main", "skills/", "Monday"],
+  "checklist": [
+    "It says the listing is stuck on its first snapshot and misses newer skills.",
+    "It says an owner cannot trigger a refresh, and only install telemetry updates a listing.",
+    "It says a workflow reinstalls each skill on a push to main that changes skills/.",
+    "It says each run adds about one install per skill to the public counts, so the counts overstate use.",
+    "It says a refresh is not guaranteed and no change has been seen yet.",
+    "It says the writer will check on Monday, and that removing the workflow is then a decision to make.",
+    "It says no action is needed now."
+  ]
+}

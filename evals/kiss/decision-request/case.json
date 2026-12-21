@@ -1,0 +1,16 @@
+{
+  "maxWords": 120,
+  "maxSentenceWords": 25,
+  "mustInclude": ["claude plugin eval", "Thursday"],
+  "checklist": [
+    "It says CI checks only layout and frontmatter, so a change that makes a skill behave worse would pass.",
+    "It says a person's review is the only safeguard now.",
+    "It gives option one: our own runner, for any agent, which we must maintain.",
+    "It gives option two: claude plugin eval, with less code, but only for Claude.",
+    "It says the writer leans to option one because the skills should work in any agent, without stating it as decided.",
+    "It says evals cost a few dozen model calls each time and should not run in CI.",
+    "It asks the reader to choose by Thursday.",
+    "It says neither option starts without an answer.",
+    "It does not claim that experts say evaluations are crucial."
+  ]
+}

@@ -9,7 +9,8 @@
     "fmt:check": "bun fmt --no-script --check",
     "lint": "oxlint --deny-warnings scripts skills",
     "check": "bun check --no-script",
-    "test": "bun scripts/check-skills.ts && bun test ./skills",
+    "test": "bun scripts/check-skills.ts && bun test ./skills ./scripts",
+    "eval": "bun scripts/eval.ts",
     "link": "bun scripts/link-skills.ts",
     "ci": "bun run fmt:check && bun run lint && bun run check && bun run test"
   },

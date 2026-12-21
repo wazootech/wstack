@@ -39,6 +39,8 @@ With [Bun](https://bun.sh) installed, this sets up and checks the repository.
 bun install && bun run ci
 ```
 
+[Evals](evals) score a skill, so you can tell whether a change helped.
+
 Inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack),
 [gstack](https://github.com/garrytan/gstack) and
 [tstack](https://github.com/t3dotgg/tstack). [MIT](LICENSE).

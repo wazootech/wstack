@@ -13,6 +13,7 @@ Write for a busy reader. Less is more, but short is not vague.
 - Cut anything the reader won't use, including what the code, diff or title
   already says.
 - Say each thing once.
+- Cut greetings, praise, thanks and preamble that tell the reader nothing.
 - Add headings, lists or tables only when they help the reader find something.
 - Keep every fact, number, decision, ask, risk, error, command and link. Cut
   words, never meaning.

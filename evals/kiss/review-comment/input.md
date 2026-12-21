@@ -1,0 +1,5 @@
+Thank you so much for putting this together, it is a really great piece of work and I can tell that a lot of thought went into it! I did have just one concern that I wanted to raise with you before this goes in, if that is alright.
+
+Looking at the retry logic, it appears to me that when the request fails with a 429 status, the code will retry it immediately, up to 5 times, without waiting at all between the attempts. It is possible that this could make the rate limiting worse, not just for this run but also for any other tool that happens to be using the same token at the same time, although I have not actually reproduced this myself.
+
+What I would recommend is that we should read the `Retry-After` header and wait for that amount of time, and if the header happens to be missing, fall back to waiting 60 seconds. The GitHub documentation at https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api describes this approach. I do not think this needs to block the merge, but I would really appreciate it if you could open a follow-up issue so that it does not get forgotten about. Let me know if you have any questions at all!
