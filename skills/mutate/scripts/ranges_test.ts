@@ -70,3 +70,48 @@ test("prints ranges relative to the project folder", () => {
     rmSync(repo, { recursive: true, force: true });
   }
 });
+
+test("lists TypeScript and JavaScript source, not tests or types", () => {
+  const repo = mkdtempSync(join(tmpdir(), "mutate-"));
+  const run = (bin: string, args: string[]) => {
+    const done = spawnSync(bin, args, { cwd: repo, encoding: "utf8" });
+    strictEqual(done.status, 0, done.stderr);
+    return done.stdout.trim();
+  };
+  const source = ["a.ts", "b.js", "c.mjs", "d.jsx", "src/e.cts"];
+  const other = [
+    "a.test.ts",
+    "b.spec.js",
+    "types.d.ts",
+    "test/f.ts",
+    "src/__tests__/g.js",
+    "notes.md",
+  ];
+  const script = join(import.meta.dirname, "ranges.ts");
+  const ranges = (...pathspecs: string[]) =>
+    run(process.execPath, [script, repo, "HEAD", ...pathspecs]);
+  const lines = (paths: string[]) =>
+    paths.map((path) => `${path}:1-1`).join(",");
+  try {
+    run("git", ["init", "-q"]);
+    const who = ["-c", "user.name=t", "-c", "user.email=t@example.com"];
+    run("git", [
+      ...who,
+      "commit",
+      "-qm",
+      "base",
+      "--allow-empty",
+      "--no-gpg-sign",
+    ]);
+    for (const path of [...source, ...other]) {
+      mkdirSync(join(repo, path, ".."), { recursive: true });
+      writeFileSync(join(repo, path), "1\n");
+    }
+    run("git", ["add", "."]);
+    strictEqual(ranges(), lines(source));
+    strictEqual(ranges("*.js"), lines(["b.js"]));
+    strictEqual(ranges(":(exclude)src/*"), lines(source.slice(0, 4)));
+  } finally {
+    rmSync(repo, { recursive: true, force: true });
+  }
+});
