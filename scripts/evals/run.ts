@@ -1,38 +1,43 @@
 // Runs cases against an agent and grades each output.
 import { ask, type Agent } from "./agent.ts";
-import { check, total } from "./checks.ts";
-import { judgePrompt, parseVerdicts, writePrompt } from "./grade.ts";
-import type { EvalCase, Result } from "./types.ts";
+import { total } from "./checks.ts";
+import { parseVerdicts } from "./grade.ts";
+import { countWords } from "./text.ts";
+import type { EvalCase, Result, SkillEval } from "./types.ts";
 
 /** Setup is what every run of an eval shares. */
 export interface Setup {
-  /** The text of the SKILL.md under test. */
-  skill: string;
+  /** How the skill is prompted and checked. */
+  evaluation: SkillEval;
+  /** The text of the SKILL.md under test, or the baseline instruction. */
+  instructions: string;
   agent: Agent;
   judge: Agent;
 }
 
 async function runCase(
-  setup: Setup,
+  { evaluation, instructions, agent, judge }: Setup,
   { name, input, rules }: EvalCase,
   run: number,
 ): Promise<Result> {
-  const output = await ask(setup.agent, writePrompt(setup.skill, input));
-  const prompt = judgePrompt(input, output, rules.checklist);
+  const output = await ask(agent, evaluation.writePrompt(instructions, input));
+  const prompt = evaluation.judgePrompt(input, output, rules.checklist);
   const grade = async () =>
-    parseVerdicts(await ask(setup.judge, prompt), rules.checklist.length);
+    parseVerdicts(await ask(judge, prompt), rules.checklist.length);
   // A judge sometimes replies with broken JSON, so it gets one more try.
   const verdicts = await grade().catch(grade);
-  const { parts, words, failures } = check(output, rules);
+  const { parts, failures } = evaluation.check(output, rules);
   const failed = verdicts.flatMap((v, i) =>
-    v.pass ? [] : [`checklist: ${rules.checklist[i]} (${v.why})`],
+    v.pass
+      ? []
+      : [{ check: `checklist: ${rules.checklist[i]}`, detail: v.why }],
   );
   const checklist = 1 - failed.length / rules.checklist.length;
   return {
     name,
     run,
     output,
-    words,
+    words: countWords(output),
     parts: { ...parts, checklist },
     score: total({ ...parts, checklist }),
     failures: [...failures, ...failed],

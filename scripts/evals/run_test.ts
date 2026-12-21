@@ -5,12 +5,16 @@ import {
   strictEqual,
   throws,
 } from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 import { ask } from "./agent.ts";
-import { loadCases, parseRules } from "./cases.ts";
-import { check } from "./checks.ts";
+import { loadCases, ROOT } from "./cases.ts";
 import { parseVerdicts } from "./grade.ts";
+import { kiss } from "./kiss.ts";
 import { runAll } from "./run.ts";
+import { skillEval } from "./skills.ts";
+import { summarize } from "./summary.ts";
+import type { SkillEval } from "./types.ts";
 
 /** fake is an agent that runs a Bun one-liner, so no test calls a model. */
 const fake = (code: string): string[] => [process.execPath, "-e", code];
@@ -37,7 +41,12 @@ test("scores each run of each case", async () => {
   };
   const judge = `console.log('{"results":[{"pass":true},{"pass":false}]}')`;
   const results = await runAll(
-    { skill: "s", agent: fake("console.log('ok')"), judge: fake(judge) },
+    {
+      evaluation: kiss,
+      instructions: "s",
+      agent: fake("console.log('ok')"),
+      judge: fake(judge),
+    },
     [{ name: "one", input: "text", rules }],
     2,
   );
@@ -48,15 +57,80 @@ test("scores each run of each case", async () => {
   ]);
 });
 
-test("rejects a case without a checklist", () => {
-  throws(() => parseRules('{"maxWords":1}', "c"), /c: needs/);
+test("uses the skill's own prompts and script checks", async () => {
+  const failure = { check: "own check", detail: "" };
+  const evaluation: SkillEval = {
+    baseline: "base",
+    parseRules: () => ({ checklist: ["a"] }),
+    writePrompt: (instructions, input) => `write ${instructions} ${input}`,
+    judgePrompt: () => "judge",
+    check: () => ({ parts: { own: 0 }, failures: [failure] }),
+  };
+  const judge = `console.log('{"results":[{"pass":true}]}')`;
+  const [result] = await runAll(
+    { evaluation, instructions: "base", agent: fake(echo), judge: fake(judge) },
+    [{ name: "one", input: "text", rules: { checklist: ["a"] } }],
+    1,
+  );
+  strictEqual(result?.output, "write base text");
+  deepStrictEqual(result.parts, { own: 0, checklist: 1 });
+  deepStrictEqual(result.failures, [failure]);
+});
+
+test("counts failed runs per check and scores each group", () => {
+  const rules = { checklist: ["a"] };
+  const cases = [
+    { name: "easy", input: "one two", rules },
+    { name: "tough", input: "one two", rules: { ...rules, hard: true } },
+  ];
+  const result = (name: string, run: number, score: number) => ({
+    name,
+    run,
+    score,
+    words: 1,
+    output: "ok",
+    parts: { checklist: score },
+    // The detail differs between runs; the name of the check does not.
+    failures: score === 1 ? [] : [{ check: "checklist: a", detail: `${run}` }],
+  });
+  const results = [
+    result("easy", 1, 1),
+    result("easy", 2, 1),
+    result("tough", 1, 0),
+    result("tough", 2, 0),
+  ];
+  const summary = summarize(results, cases);
+  deepStrictEqual(summary.failed, {
+    easy: {},
+    tough: { "checklist: a": 2 },
+  });
+  deepStrictEqual(summary.groups, { standard: 1, hard: 0 });
+  strictEqual(summary.score, 0.5);
+});
+
+test("refuses --baseline with --save or --ref", () => {
+  for (const extra of [["--save"], ["--ref", "main"]]) {
+    const args = ["scripts/eval.ts", "kiss", "--baseline", ...extra];
+    // An agent that fails at once, in case the guard ever lets the run start.
+    args.push("--agent", "exit 1");
+    const { stderr } = spawnSync(process.execPath, args, {
+      cwd: ROOT,
+      encoding: "utf8",
+    });
+    ok(stderr.includes("cannot be combined"), stderr);
+  }
+});
+
+test("rejects a case without a checklist, and an unknown skill", () => {
+  throws(() => kiss.parseRules('{"maxWords":1}', "c"), /c: needs/);
+  throws(() => skillEval("nope"), /no eval for nope/);
 });
 
 test("every kiss case is valid and too long as written", () => {
-  const cases = loadCases("kiss");
+  const cases = loadCases("kiss", kiss.parseRules);
   ok(cases.length >= 5);
   for (const { name, input, rules } of cases) {
-    const { parts } = check(input, rules);
+    const { parts } = kiss.check(input, rules);
     deepStrictEqual([name, parts.length, parts.include], [name, 0, 1]);
   }
 });
