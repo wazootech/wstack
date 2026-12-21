@@ -104,6 +104,9 @@ Without a config, the options are:
 - `clear-text` may list only survivors. To find changed lines with no mutant,
   compare the ranges with each mutant's `location.start.line` in
   `reports/mutation/mutation.json`.
+- Stryker counts a timeout as killed, but a busy machine can time out a mutant
+  that would survive, above all with the command runner. If any time out, rerun
+  with `--timeoutMS 30000 --concurrency 2`, and report any timeouts left.
 - Stryker makes a mutant only when all of it is inside a range. A change inside
   a longer statement or block can get no mutant.
 - The script reports paths Stryker reads as globs, such as `[id].ts`: it rejects
