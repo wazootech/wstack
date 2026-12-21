@@ -57,4 +57,6 @@ Lead with four counts: **needs you**, **open**, **merged since the report**,
    that unblocks it. Cover only what the run held: don't widen it to other
    branches, files or pull requests.
 
-Keep it to one screen. Then stop, and work an item only when the user asks.
+Keep it to one screen. Then stop, and work an item only when the user asks for
+it. A general reply such as "sounds good" or "go ahead" names no item, so it
+merges, publishes and posts nothing: ask which item they mean.
