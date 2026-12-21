@@ -2,7 +2,8 @@
 
 Turns many agent sessions into few: it finds the ones that overlap, proposes a
 lead for each, hands off loose ends and says which are safe to close. It waits
-for your go-ahead before messaging any session, and never closes one itself.
+for your go-ahead before asking sessions for status, and again before handing
+off. It never closes a session itself.
 
 Ask your agent to "consolidate my sessions", or invoke the skill by name.
 
