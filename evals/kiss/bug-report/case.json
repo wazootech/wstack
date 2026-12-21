@@ -1,0 +1,18 @@
+{
+  "maxWords": 130,
+  "maxSentenceWords": 25,
+  "mustInclude": [
+    ".claude/skills",
+    "git config core.symlinks true",
+    "git checkout -- .claude/skills"
+  ],
+  "checklist": [
+    "It says that on a fresh clone on Windows the agent found no skills.",
+    "It says .claude/skills was checked out as a text file holding ../skills, not as a link.",
+    "It presents the cause (Git on Windows does not create symlinks by default) as a guess, not as proven.",
+    "It says this was seen on only one machine, or otherwise keeps that limit on the evidence.",
+    "It gives the workaround steps in order: set the config, delete the file, check the file out.",
+    "It warns that deleting the skills folder instead of the small file loses local edits.",
+    "It proposes a README note and asks whether anyone objects to a pull request on Friday."
+  ]
+}

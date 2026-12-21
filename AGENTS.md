@@ -18,5 +18,6 @@
 - Check before pushing: `bun install && bun run ci`.
 - Each skill has a `README.md` for people. Keep the root `README.md` thin: one
   table row per skill, with the details in the skill's own `README.md`.
+- After changing a skill that has cases, compare its score ([evals](evals)).
 - Family-wide rules live in the
   [workspace guide](https://github.com/wazootech/workspace/blob/main/AGENTS.md#code-health-standards).

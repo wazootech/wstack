@@ -1,0 +1,24 @@
+{
+  "score": 0.967,
+  "runs": [0.933, 1, 0.967],
+  "parts": {
+    "length": 0.833,
+    "sentences": 1,
+    "phrases": 1,
+    "include": 1,
+    "checklist": 1
+  },
+  "wordRatio": 0.432,
+  "cases": {
+    "bug-report": 1,
+    "decision-request": 0.867,
+    "pr-description": 1,
+    "review-comment": 1,
+    "setup-steps": 1,
+    "status-update": 0.933
+  },
+  "skillHash": "d19bf318abc2",
+  "casesHash": "4aa32a9c80a2",
+  "agent": "claude sonnet",
+  "judge": "claude sonnet"
+}

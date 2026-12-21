@@ -1,0 +1,17 @@
+{
+  "maxWords": 120,
+  "maxSentenceWords": 25,
+  "mustInclude": [
+    "bun run link",
+    "--dry-run",
+    "https://github.com/wazootech/wstack/issues/20"
+  ],
+  "checklist": [
+    "It says --dry-run shows the links that would be made and makes none.",
+    "It says the script still never replaces anything that exists.",
+    "It says the script exits with status 1 when it skips a path.",
+    "It warns that automation which ignores skipped paths could start failing, and keeps this as a possibility, not a certainty.",
+    "It says the change was tested on Windows and not on macOS.",
+    "It asks a reviewer to try it on macOS before the merge."
+  ]
+}

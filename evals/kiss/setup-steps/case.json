@@ -1,0 +1,13 @@
+{
+  "maxWords": 110,
+  "maxSentenceWords": 20,
+  "mustInclude": ["1.4.5", "bun install", "bun run ci", "bun run fmt"],
+  "checklist": [
+    "It requires Bun 1.4.5 or newer.",
+    "It says to run bun install from the top folder of the repository.",
+    "It says packages published less than one day ago are not installed.",
+    "It gives the steps in this order: install Bun, bun install, bun run ci.",
+    "It says bun run fmt fixes a failed format check, and to run the checks again.",
+    "It says not to push until every check passes."
+  ]
+}

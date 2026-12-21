@@ -1,0 +1,19 @@
+{
+  "maxWords": 100,
+  "maxSentenceWords": 25,
+  "mustInclude": [
+    "429",
+    "Retry-After",
+    "60",
+    "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api"
+  ],
+  "checklist": [
+    "It says a 429 is retried immediately, up to 5 times, with no wait.",
+    "It says this could make rate limiting worse, as a possibility and not a certainty.",
+    "It says other tools that use the same token could be affected.",
+    "It says the problem was not reproduced.",
+    "It asks to wait as Retry-After says, and 60 seconds if the header is missing.",
+    "It says this does not block the merge.",
+    "It asks the author to open a follow-up issue."
+  ]
+}
