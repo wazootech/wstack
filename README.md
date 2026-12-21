@@ -30,6 +30,7 @@ replaces what is already there.
 | [new-repo](skills/new-repo)                   | Sets up a new repository with gates and protections from the start      |
 | [one-way](skills/one-way)                     | Narrows a repository to one way for each thing                          |
 | [peer-review](skills/peer-review)             | Compares a peer project with ours and proposes ranked learnings         |
+| [projects](skills/projects)                   | Reads the status of GitHub Projects                                     |
 | [report-friction](skills/report-friction)     | Files one precise issue about a real problem met during work            |
 | [streamer](skills/streamer)                   | Keeps secrets and personal data off screen on a live stream             |
 | [try-it-and-see](skills/try-it-and-see)       | Runs disposable experiments to answer design questions before alignment |
