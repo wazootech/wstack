@@ -85,8 +85,11 @@ the case.
 1. A new plugin or small check, only if the case is worth its upkeep.
 1. A line in `AGENTS.md`, only when no tool can check the choice.
 
-Confirm each rule and option in the docs of the installed version. Try it, and
-report how many violations it finds.
+Confirm each rule and option in the docs of the installed version. Try every
+rule you propose, with its options, and report how many violations it finds.
+Pass it on the command line (`eslint --rule`), or write a trial config in a
+temporary folder outside the repository (`oxlint -c <file>`). Neither changes
+the repository. If you can't run it, write "not measured", not a search count.
 
 If old code breaks a new rule, don't rewrite it in bulk. Propose a way to block
 new violations only: a list of exempt files that only shrinks, or the linter's
