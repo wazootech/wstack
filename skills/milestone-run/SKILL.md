@@ -124,7 +124,10 @@ with `gh issue edit <n> -R <owner>/<repo> --body-file <file>`.
 
 ## Finish
 
-End when no unblocked task is left, or when you stop to ask. Report:
+End when no unblocked task is left, or when you stop to ask. Others merge and
+close things while you work, so just before you report, read again the state of
+every issue and pull request you will name, and pick again (step 2) if a
+blocker cleared. Report:
 
 - what landed
 - pull requests that wait for a merge or review, in merge order
