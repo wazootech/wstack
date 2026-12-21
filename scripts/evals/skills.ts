@@ -2,8 +2,12 @@
 // evals/<skill>/.
 import { kiss } from "./kiss.ts";
 import type { SkillEval } from "./types.ts";
+import { writingInterview } from "./writing-interview.ts";
 
-const EVALS = new Map<string, SkillEval>([["kiss", kiss]]);
+const EVALS = new Map<string, SkillEval>([
+  ["kiss", kiss],
+  ["writing-interview", writingInterview],
+]);
 
 /** skillEval finds the eval of `skill`. */
 export function skillEval(skill: string): SkillEval {

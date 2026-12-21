@@ -26,7 +26,7 @@ async function runCase(
     parseVerdicts(await ask(judge, prompt), rules.checklist.length);
   // A judge sometimes replies with broken JSON, so it gets one more try.
   const verdicts = await grade().catch(grade);
-  const { parts, failures } = evaluation.check(output, rules);
+  const { parts, failures, zero } = evaluation.check(output, rules, input);
   const failed = verdicts.flatMap((v, i) =>
     v.pass
       ? []
@@ -39,7 +39,7 @@ async function runCase(
     output,
     words: countWords(output),
     parts: { ...parts, checklist },
-    score: total({ ...parts, checklist }),
+    score: zero ? 0 : total({ ...parts, checklist }),
     failures: [...failures, ...failed],
   };
 }

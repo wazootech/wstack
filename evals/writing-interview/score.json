@@ -1,0 +1,26 @@
+{
+  "score": 1,
+  "runs": [1, 1, 1],
+  "groups": {
+    "standard": 1
+  },
+  "parts": {
+    "verbatim": 1,
+    "checklist": 1
+  },
+  "wordRatio": 1.046,
+  "cases": {
+    "ci-cache": 1,
+    "onboarding-call": 1,
+    "support-rota": 1
+  },
+  "failed": {
+    "ci-cache": {},
+    "onboarding-call": {},
+    "support-rota": {}
+  },
+  "skillHash": "0a27da1c5f03",
+  "casesHash": "385cde204e61",
+  "agent": "claude sonnet",
+  "judge": "claude sonnet"
+}

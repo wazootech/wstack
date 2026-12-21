@@ -12,18 +12,18 @@ const rules: KissRules = {
 };
 
 const names = (output: string): string[] =>
-  kiss.check(output, rules).failures.map((failure) => failure.check);
+  kiss.check(output, rules, "").failures.map((failure) => failure.check);
 
 test("passes a good output", () => {
   const output = "Run `bun run ci`. See #12.";
-  const { parts, failures } = kiss.check(output, rules);
+  const { parts, failures } = kiss.check(output, rules, "");
   deepStrictEqual(failures, []);
   strictEqual(total({ ...parts, checklist: 1 }), 1);
 });
 
 test("fails each kind of check, under a name without the details", () => {
   const output = "This is a crucial and very long sentence about it. Ok.";
-  const { parts } = kiss.check(output, rules);
+  const { parts } = kiss.check(output, rules, "");
   deepStrictEqual(parts, { length: 0, sentences: 0.5, phrases: 0, include: 0 });
   deepStrictEqual(names(output), [
     "word budget",
@@ -35,7 +35,7 @@ test("fails each kind of check, under a name without the details", () => {
 });
 
 test("an empty output passes neither length nor sentences", () => {
-  const { parts } = kiss.check("", rules);
+  const { parts } = kiss.check("", rules, "");
   deepStrictEqual([parts.length, parts.sentences], [0, 0]);
   deepStrictEqual(names("").slice(0, 2), ["word budget", "sentence limit"]);
 });

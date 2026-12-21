@@ -26,7 +26,11 @@ installed skills and your instructions. A custom command must do that itself.
 
 Each skill sets its own checks. For `kiss`, five parts count equally: word
 budget, sentence length, AI-writing phrases, required text, and a checklist that
-the judge model marks. Scores move between runs, so compare several.
+the judge model marks.
+
+`writing-interview` is scored on its outline step only. Two parts count equally:
+the share of outline lines that are in the notes, and the judge's checklist. An
+empty outline scores 0. Scores move between runs, so compare several.
 
 - `groups` scores the cases marked `"hard": true` apart from the `standard` ones.
 - `failed` says, for each case, how many runs failed each check. A check that is
