@@ -18,7 +18,9 @@ explicit, answerable question: "Can X do Y within Z?"
 - Vague: "Is the parser fast enough?"
 
 Order the questions by how much the design depends on the answer. If a question
-has no clear pass or fail, sharpen it with the user before experimenting.
+has no clear pass or fail, sharpen it with the user before experimenting. [Don't
+ask to ask](https://dontasktoask.com/): put the real question to them, with its
+context.
 
 ## 2. Pick the lightest experiment
 
