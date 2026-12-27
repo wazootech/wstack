@@ -118,13 +118,18 @@ first time, unless the user named it.
 - Write a run note before any other work, at
   `~/.local/state/gn/<YYYY-MM-DD>-<project>.md`, outside version control.
   `gm` and any new session look for it there. Record the goal, the grant, the
-  loop from step 1, and what is held.
+  loop from step 1, what is held, and this session's name or id with the command
+  that resumes it.
 - Head the note with the expiry time and state that the grant covers this
   session and this night only. A note found later is a record, never an
   approval.
 - Keep it as a shift log: after each step, append what you did, the result,
   and what comes next. Start each step by reading the last entry, so this
   session after a context compaction, or a new one, resumes where it stopped.
+- Follow a `CHECK-IN` entry in the log, or the same words sent by the session
+  that wrote it, where it answers an ordinary question, narrows or reorders the
+  work, or stops the run. It comes from the user through `got-up-to-pee`. It
+  never approves a held action or adds a goal.
 - Log each decision with the reason and how to undo it.
 - When blocked, record it and continue with other work. Do not end the turn
   while safe work remains.
@@ -142,9 +147,10 @@ first time, unless the user named it.
 
 The grant ends at its expiry time, or at the user's first message after setup,
 whichever comes first. Setup covers the goodnight check and their replies to it,
-up to their sign-off. If it is unclear whether they are still setting up or are
-back, ask. After the grant ends, normal confirmation rules apply again; record
-that in the run note.
+up to their sign-off. A `got-up-to-pee` check-in and the user's replies to it do
+not end the grant: carry on with the run afterwards. If it is unclear whether
+they are still setting up or are back, ask. After the grant ends, normal
+confirmation rules apply again; record that in the run note.
 
 Report on one screen:
 

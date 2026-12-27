@@ -15,7 +15,8 @@ publishes, or comments. Do one of those only when the user asks for that item.
 ## 1. Find the run note
 
 Look in `~/.local/state/gn/` for the newest note for this project. Read its
-morning report and its shift log.
+morning report and its shift log. A `CHECK-IN` entry is something the user said
+in the night through `got-up-to-pee`.
 
 With no note, build the list from the user's pull requests updated in the last
 24 hours, and say plainly that no run note was found:
@@ -51,7 +52,8 @@ Lead with four counts: **needs you**, **open**, **merged since the report**,
    as `gh pr merge <n> --squash --match-head-commit <full-sha>`. Otherwise say
    what it still needs and give no merge command.
 2. **Changed since the report**: merged, closed, new commits, checks that
-   finished.
+   finished. For each `CHECK-IN` where the user said something, add what they
+   said and whether the run acted on it.
 3. **Still not verified**, carried over from the report.
 4. **Held** actions from the run note that are not done yet, each with the reply
    that unblocks it. Cover only what the run held: don't widen it to other
