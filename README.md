@@ -22,6 +22,7 @@ replaces what is already there.
 | [consolidate](skills/consolidate)             | Finds overlapping agent sessions and helps close them out               |
 | [gm](skills/gm)                               | Turns a `gn` night into a checked morning list                          |
 | [gn](skills/gn)                               | Works toward your goal overnight. **Can merge and publish**             |
+| [got-up-to-pee](skills/got-up-to-pee)         | Checks on a `gn` night while you're briefly awake                       |
 | [holiday](skills/holiday)                     | Works through your list until you're back. **Can merge and publish**    |
 | [kiss](skills/kiss)                           | Keeps writing short and clear                                           |
 | [mergeable](skills/mergeable)                 | Says whether a pull request is ready to merge, and why                  |

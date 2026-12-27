@@ -29,7 +29,9 @@ The grant ends when you return, or at 9:00 the next morning unless you set
 another time.
 
 The run note is a shift log in `~/.local/state/gn/`, outside version control.
-In the morning, [`gm`](../gm) turns it into a checked list of what needs you.
+In the morning, [`gm`](../gm) turns it into a checked list of what needs you. If
+you wake up before that, [`got-up-to-pee`](../got-up-to-pee) says whether the
+run is fine without ending it.
 
 ## Limits
 
