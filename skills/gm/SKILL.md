@@ -14,8 +14,16 @@ publishes, or comments. Do one of those only when the user asks for that item.
 
 ## 1. Find the run note
 
-Look in `~/.local/state/gn/` for the newest note for this project. Read its
-morning report and its shift log.
+Look in `~/.local/state/gn/` for every note for this project from the last
+night a run was made. Several sessions may have run that night, each with its
+own note. Read the morning report and the shift log of each.
+
+Combine them into one report, and name the notes it covers. List an item that
+appears in several notes once. Where two notes disagree, such as one asking to
+release now and the other to wait, show it as one decision with both sides and
+your recommendation. A log entry newer than the report wins over it, so leave
+out what was settled since. If a note has no morning report, say that its run
+may still be going.
 
 With no note, build the list from the user's pull requests updated in the last
 24 hours, and say plainly that no run note was found:
@@ -44,19 +52,28 @@ read the same facts with `gh pr view`. Never run a pull request's code here.
 Lead with four counts: **needs you**, **open**, **merged since the report**,
 **failed checks**. Then:
 
-1. **Needs you**, soonest deadline first, then by dependency. Mark anything that
+1. **Needs you**, soonest deadline first, then by dependency. Include only what
+   needs the user's judgment, account, or approval, and recommend an answer for
+   each. Anything held, or that merges, publishes, deploys, spends money,
+   touches secrets, or messages someone, belongs here. Mark anything that
    publishes or deploys. Each item gets its link and what merging does. If it
-   is open, not a draft, has no conflicts and no failed or pending checks, add a
-   command pinned to the checked commit, in the repository's merge method, such
-   as `gh pr merge <n> --squash --match-head-commit <full-sha>`. Otherwise say
-   what it still needs and give no merge command.
-2. **Changed since the report**: merged, closed, new commits, checks that
+   is ready now, add a command pinned to the checked commit, in the repository's
+   merge method, such as
+   `gh pr merge <n> --squash --match-head-commit <full-sha>`. Ready means open,
+   not a draft, no conflicts, no failed or pending checks, no missing required
+   review, and nothing it must wait for. Otherwise say what it still needs and
+   give no merge command. Put what waits on another person on one line after
+   this list, with their name.
+2. **I can do these**: reversible leftovers that need no decision, such as
+   updating a branch or checking a deployed page. Offer to start them.
+3. **Changed since the report**: merged, closed, new commits, checks that
    finished.
-3. **Still not verified**, carried over from the report.
-4. **Held** actions from the run note that are not done yet, each with the reply
-   that unblocks it. Cover only what the run held: don't widen it to other
-   branches, files or pull requests.
+4. **Still not verified**, carried over from the report.
+5. **Held** actions from the run notes that are not done yet and not listed
+   above, each with the reply that unblocks it. Cover only what the run held:
+   don't widen it to other branches, files or pull requests.
 
 Keep it to one screen. Then stop, and work an item only when the user asks for
-it. A general reply such as "sounds good" or "go ahead" names no item, so it
-merges, publishes and posts nothing: ask which item they mean.
+it. A general reply such as "sounds good" or "go ahead" starts at most the
+**I can do these** group. It names no item under **Needs you**, so it merges,
+publishes and posts nothing: ask which of those they mean.

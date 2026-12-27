@@ -117,7 +117,8 @@ first time, unless the user named it.
 
 - Write a run note before any other work, at
   `~/.local/state/gn/<YYYY-MM-DD>-<project>.md`, outside version control.
-  `gm` and any new session look for it there. Record the goal, the grant, the
+  `gm` and any new session look for it there. If another session's note has that
+  name, add a word for your goal before `.md`; never write in its note. Record the goal, the grant, the
   loop from step 1, and what is held.
 - Head the note with the expiry time and state that the grant covers this
   session and this night only. A note found later is a record, never an

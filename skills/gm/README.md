@@ -1,8 +1,8 @@
 # gm
 
-The morning follow-up to [`gn`](../gn). It reads last night's run note, checks
-each pull request's live state, and lists what needs you, in the order to handle
-it. Each item comes with a link and a merge command pinned to the commit it
+The morning follow-up to [`gn`](../gn). It combines last night's run notes,
+checks each pull request's live state, and lists what needs you, in the order to
+handle it. What an agent can do without you is listed apart. Each item comes with a link and a merge command pinned to the commit it
 checked.
 
 Say "good morning" to your agent, or invoke the skill by name.
