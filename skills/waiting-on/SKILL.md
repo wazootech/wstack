@@ -171,6 +171,22 @@ Failing that, `since` is the last update.
 6. Items whose only move is **Assigned** stay out of the list and the top 10,
    and need no thread fetch. End with their count (`meta.counts.Assigned`), as "N more are assigned, with
    nothing else pending", and list them only when asked.
+7. When `user` is `viewer`, end with two short groups that point to items by
+   link instead of describing them again. Cover every ask and Fix shown, and any
+   Assigned items the user asked to see:
+   - **Only you can decide**: it needs the user's judgment, voice, account,
+     money, secrets, or approval, or it cannot be undone. Give each one a
+     recommendation and the reply that settles it. If the only reason is that
+     nobody asked an agent yet, it belongs in the next group.
+   - **I can do these**: reversible work the project's rules let an agent do,
+     such as a rebase, a fix, a first review, or a drafted reply. Offer to start.
+     Start only when the user says so, after this skill has finished. That go
+     covers this group only, and a drafted reply still waits for approval.
+
+   Split an item that is both: the agent does the check or first review, and the
+   user decides. If a merge requires the user's review, the merge is theirs. Say
+   which items would publish or deploy. When unsure, put it under **Only you can
+   decide** and say what is unclear.
 
 When `user` differs from `viewer`, name that person in the third person instead
 of "you", and say that the list covers only what the authenticated account can
