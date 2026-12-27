@@ -16,7 +16,8 @@ publishes, or comments. Do one of those only when the user asks for that item.
 
 Look in `~/.local/state/gn/` for every note for this project from the last
 night a run was made. Several sessions may have run that night, each with its
-own note. Read the morning report and the shift log of each.
+own note. Read the morning report and the shift log of each. A `CHECK-IN` entry
+is something the user said in the night through `got-up-to-pee`.
 
 Combine them into one report, and name the notes it covers. List an item that
 appears in several notes once. Where two notes disagree, such as one asking to
@@ -67,7 +68,8 @@ Lead with four counts: **needs you**, **open**, **merged since the report**,
 2. **I can do these**: reversible leftovers that need no decision, such as
    updating a branch or checking a deployed page. Offer to start them.
 3. **Changed since the report**: merged, closed, new commits, checks that
-   finished.
+   finished. For each `CHECK-IN` where the user said something, add what they
+   said and whether the run acted on it.
 4. **Still not verified**, carried over from the report.
 5. **Held** actions from the run notes that are not done yet and not listed
    above, each with the reply that unblocks it. Cover only what the run held:
