@@ -1,0 +1,9 @@
+{
+  "step": "question",
+  "baseline": "Ask the author questions about these notes.",
+  "checklist": [
+    "It asks how ordering ahead and the apprentice learning faster are connected, without stating a connection itself.",
+    "No question suggests an answer, gives examples of possible answers, or offers choices to pick from.",
+    "It asks no more than 6 questions."
+  ]
+}

@@ -28,9 +28,11 @@ Each skill sets its own checks. For `kiss`, five parts count equally: word
 budget, sentence length, AI-writing phrases, required text, and a checklist that
 the judge model marks.
 
-`writing-interview` is scored on its outline step only. Two parts count equally:
-the share of outline lines that are in the notes, and the judge's checklist. An
-empty outline scores 0. Scores move between runs, so compare several.
+`writing-interview` cases score the outline step. Two parts count equally: the
+share of outline lines that are in the notes, and the judge's checklist. An
+empty outline scores 0. A case with `"step": "question"` scores the next round of
+the interview instead, on the checklist alone. Its `baseline` replaces the
+skill's baseline instruction. Scores move between runs, so compare several.
 
 - `groups` scores the cases marked `"hard": true` apart from the `standard` ones.
 - `failed` says, for each case, how many runs failed each check. A check that is

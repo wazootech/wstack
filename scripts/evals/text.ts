@@ -46,3 +46,8 @@ export function sentences(text: string): string[] {
 export function longSentences(text: string, limit: number): string[] {
   return sentences(text).filter((sentence) => words(sentence) > limit);
 }
+
+/** numbered writes `items` as a list numbered from 1. */
+export function numbered(items: string[]): string {
+  return items.map((item, i) => `${i + 1}. ${item}`).join("\n");
+}
