@@ -30,6 +30,8 @@ Look for two or more ways to do one job. Common cases:
 - Errors: exceptions or result values, custom classes or plain errors.
 - Async: `await` or `.then`.
 - Tests: file names, folders, `test` or `it`, ways to fake a dependency.
+- Helpers: one small job, such as an object check, written more than once,
+  maybe under different names. Compare what each copy accepts.
 - Project: how to read configuration, log and run scripts.
 
 Skip what the formatter already settles.
@@ -60,10 +62,13 @@ Count uses, not impressions. Leave out generated and vendored code.
   text search would match comments or strings.
 
 Check a few hits by hand before you trust a count. Then see which way newer code
-uses, because a migration may be under way:
+goes, because a migration may be under way. For each way, subtract the lines
+removed (`-`) from the lines added (`+`). Added lines alone include edits and
+moves.
 
 ```bash
-git log --since='6 months ago' --format= -p -- '*.ts' | grep -cE '^\+.*<pattern>'
+git log --since='6 months ago' --format= -p -- '*.ts' \
+  | grep -E '^[+-].*<pattern>' | cut -c1 | sort | uniq -c
 ```
 
 ## 4. Recommend one per case
@@ -91,6 +96,10 @@ Pass it on the command line (`eslint --rule`), or write a trial config in a
 temporary folder outside the repository (`oxlint -c <file>`). Neither changes
 the repository. If you can't run it, write "not measured", not a search count.
 
+A rule that finds nothing may not be running. For example, Oxlint exits 0 with
+no message when the rule's plugin is off. Before you report 0, check that the
+same setup fails on a small bad example.
+
 If old code breaks a new rule, don't rewrite it in bulk. Propose a way to block
 new violations only: a list of exempt files that only shrinks, or the linter's
 baseline (for example, ESLint's `--suppress-rule`).
@@ -106,7 +115,8 @@ For each case, most used first:
 
 Then list what you skipped and what you could not count, and ask the maintainer
 to accept, change or reject each case. Apply only what they accept, when they
-ask.
+ask. Offer to record rejected cases in `AGENTS.md`, so a later run doesn't
+raise them again.
 
 ## When not to use
 
