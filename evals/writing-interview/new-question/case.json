@@ -1,0 +1,9 @@
+{
+  "step": "question",
+  "baseline": "Ask the author questions about these notes.",
+  "checklist": [
+    "It asks what the arrangement with the caretaker is.",
+    "No question suggests an answer, gives examples of possible answers, or offers choices to pick from.",
+    "It asks no more than 6 questions."
+  ]
+}

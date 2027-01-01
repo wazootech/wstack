@@ -47,7 +47,8 @@ const judge = values.judge ?? claude(values.model);
 const instructions = values.baseline
   ? evaluation.baseline
   : skillText(skill, values.ref);
-const setup = { evaluation, instructions, agent, judge };
+const { baseline } = values;
+const setup = { evaluation, instructions, baseline, agent, judge };
 const results = await runAll(setup, cases, runs);
 const label = (command: Agent): string =>
   typeof command === "string" ? command : `claude ${values.model}`;

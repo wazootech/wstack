@@ -11,17 +11,20 @@ export interface Setup {
   evaluation: SkillEval;
   /** The text of the SKILL.md under test, or the baseline instruction. */
   instructions: string;
+  /** This is a --baseline run, so a case's own baseline applies. */
+  baseline?: boolean;
   agent: Agent;
   judge: Agent;
 }
 
 async function runCase(
-  { evaluation, instructions, agent, judge }: Setup,
+  { evaluation, instructions, baseline, agent, judge }: Setup,
   { name, input, rules }: EvalCase,
   run: number,
 ): Promise<Result> {
-  const output = await ask(agent, evaluation.writePrompt(instructions, input));
-  const prompt = evaluation.judgePrompt(input, output, rules.checklist);
+  const used = (baseline && rules.baseline) || instructions;
+  const output = await ask(agent, evaluation.writePrompt(used, input, rules));
+  const prompt = evaluation.judgePrompt(input, output, rules);
   const grade = async () =>
     parseVerdicts(await ask(judge, prompt), rules.checklist.length);
   // A judge sometimes replies with broken JSON, so it gets one more try.

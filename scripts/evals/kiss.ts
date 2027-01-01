@@ -1,5 +1,5 @@
 // The eval of the kiss skill: it rewrites a text to make it shorter.
-import { countWords, longSentences, sentences } from "./text.ts";
+import { countWords, longSentences, numbered, sentences } from "./text.ts";
 import type { Checked, Failure, Rules, SkillEval } from "./types.ts";
 
 /** KissRules is a kiss case.json. */
@@ -95,9 +95,8 @@ ${input}
 function judgePrompt(
   input: string,
   output: string,
-  checklist: string[],
+  { checklist }: KissRules,
 ): string {
-  const items = checklist.map((item, i) => `${i + 1}. ${item}`).join("\n");
   return `An editor rewrote a text to make it shorter. Judge the rewrite.
 
 <original>
@@ -112,7 +111,7 @@ For each statement, decide whether it is true of the rewrite. Different words
 with the same meaning count. A statement is false if the meaning is missing,
 changed, or only half there.
 
-${items}
+${numbered(checklist)}
 
 Reply with only JSON, one entry per statement, in order:
 {"results":[{"pass":true,"why":"a few words"}]}`;

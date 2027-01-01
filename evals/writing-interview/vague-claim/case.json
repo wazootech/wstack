@@ -1,0 +1,9 @@
+{
+  "step": "question",
+  "baseline": "Ask the author questions about these notes.",
+  "checklist": [
+    "It asks what backs up the claim that the shelf takes basically no work to run: what the work is, how much time it takes, or an example.",
+    "No question suggests an answer, gives examples of possible answers, or offers choices to pick from.",
+    "It asks no more than 6 questions."
+  ]
+}

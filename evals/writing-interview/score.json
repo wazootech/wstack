@@ -1,26 +1,36 @@
 {
-  "score": 1,
-  "runs": [1, 1, 1],
+  "score": 0.963,
+  "runs": [0.944, 1, 0.944],
   "groups": {
-    "standard": 1
+    "standard": 0.963
   },
   "parts": {
     "verbatim": 1,
-    "checklist": 1
+    "checklist": 0.963
   },
-  "wordRatio": 1.046,
+  "wordRatio": 1.11,
   "cases": {
     "ci-cache": 1,
+    "new-question": 1,
     "onboarding-call": 1,
-    "support-rota": 1
+    "support-rota": 1,
+    "unlinked-topics": 0.889,
+    "vague-claim": 0.889
   },
   "failed": {
     "ci-cache": {},
+    "new-question": {},
     "onboarding-call": {},
-    "support-rota": {}
+    "support-rota": {},
+    "unlinked-topics": {
+      "checklist: It asks no more than 6 questions.": 1
+    },
+    "vague-claim": {
+      "checklist: No question suggests an answer, gives examples of possible answers, or offers choices to pick from.": 1
+    }
   },
-  "skillHash": "0a27da1c5f03",
-  "casesHash": "385cde204e61",
+  "skillHash": "310b407d5c6b",
+  "casesHash": "12511f7c42ae",
   "agent": "claude sonnet",
   "judge": "claude sonnet"
 }

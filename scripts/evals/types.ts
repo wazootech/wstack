@@ -6,6 +6,8 @@ export interface Rules {
   checklist: string[];
   /** Puts the case in the `hard` group, which is also scored on its own. */
   hard?: boolean;
+  /** Replaces the skill's baseline instruction, for a case with another task. */
+  baseline?: string;
 }
 
 /** EvalCase is one folder under evals/<skill>/. */
@@ -44,9 +46,9 @@ export interface SkillEval<R extends Rules = Rules> {
   /** Reads a case.json and fails on a missing or mistyped field. */
   parseRules(json: string, where: string): R;
   /** Asks the agent under test to do the skill's task on `input`. */
-  writePrompt(instructions: string, input: string): string;
-  /** Asks the judge which checklist statements are true. */
-  judgePrompt(input: string, output: string, checklist: string[]): string;
+  writePrompt(instructions: string, input: string, rules: R): string;
+  /** Asks the judge which statements of `rules.checklist` are true. */
+  judgePrompt(input: string, output: string, rules: R): string;
   /** Runs every check that needs no model. */
   check(output: string, rules: R, input: string): Checked;
 }

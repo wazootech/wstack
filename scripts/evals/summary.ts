@@ -32,9 +32,11 @@ function groupScores(results: Result[], cases: EvalCase[]): Summary["groups"] {
 
 /** summarize averages `results` over runs and cases. */
 export function summarize(results: Result[], cases: EvalCase[]): Summary {
-  const parts = Object.keys(results[0]?.parts ?? {}).map((key) => [
+  // A part is averaged over the runs that have it: cases can check other things.
+  const keys = new Set(results.flatMap((result) => Object.keys(result.parts)));
+  const parts = [...keys].map((key) => [
     key,
-    round(mean(results.map((result) => result.parts[key] ?? 0))),
+    round(mean(results.flatMap((result) => result.parts[key] ?? []))),
   ]);
   const input = new Map(cases.map((c) => [c.name, countWords(c.input)]));
   const runs = [...new Set(results.map((result) => result.run))];
