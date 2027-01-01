@@ -138,3 +138,52 @@ test("every kiss case is valid and too long as written", () => {
 test("runs a custom agent as a shell command line", async () => {
   strictEqual(await ask("echo ok", ""), "ok");
 });
+
+test("a --baseline run uses a case's own baseline", async () => {
+  const judge = `console.log('{"results":[{"pass":true}]}')`;
+  const rules = { checklist: ["a"], baseline: "own" };
+  const run = async (baseline: boolean) => {
+    const [result] = await runAll(
+      {
+        evaluation: {
+          ...kiss,
+          writePrompt: (instructions: string) => instructions,
+          check: () => ({ parts: {}, failures: [] }),
+        },
+        instructions: "shared",
+        baseline,
+        agent: fake(echo),
+        judge: fake(judge),
+      },
+      [{ name: "one", input: "text", rules }],
+      1,
+    );
+    return result?.output;
+  };
+  strictEqual(await run(true), "own");
+  strictEqual(await run(false), "shared");
+});
+
+test("averages a part over only the runs that have it", () => {
+  const rules = { checklist: ["a"] };
+  const result = (name: string, parts: Record<string, number>) => ({
+    name,
+    run: 1,
+    score: 1,
+    words: 1,
+    output: "ok",
+    parts,
+    failures: [],
+  });
+  const summary = summarize(
+    [
+      result("one", { checklist: 1 }),
+      result("two", { verbatim: 0.5, checklist: 0 }),
+    ],
+    [
+      { name: "one", input: "a", rules },
+      { name: "two", input: "a", rules },
+    ],
+  );
+  deepStrictEqual(summary.parts, { checklist: 0.5, verbatim: 0.5 });
+});

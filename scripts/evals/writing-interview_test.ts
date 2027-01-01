@@ -39,7 +39,8 @@ test("a question case is prompted for the next round and judged only", () => {
   const rules = { checklist: ["x"], step: "question" as const };
   const prompt = writingInterview.writePrompt("s", notes, rules);
   assert.match(prompt, /what you say to the author next/);
-  assert.match(writingInterview.judgePrompt(notes, "Why?", rules), /1\. x/);
+  const judged = writingInterview.judgePrompt(notes, "Why?", rules);
+  assert.match(judged, /interviewing an author[\s\S]*1\. x/);
   assert.deepEqual(writingInterview.check("Why?", rules, notes).parts, {});
   assert.throws(
     () => writingInterview.parseRules('{"checklist":["x"],"step":"no"}', "c"),
